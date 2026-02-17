@@ -1,0 +1,29 @@
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+scikit-image
+opencv-python
+tqdm
+
+# Deep Learning
+tensorflow
+keras
+torch
+torchvision
+
+# Visualization
+plotly
+mlxtend
+
+# Image/Data Augmentation
+imgaug
+
+# Audio/Image Processing (used in ResNet notebook)
+librosa
+
+# Notebook Support
+notebook
+jupyter
+ipykernel

@@ -1,0 +1,916 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>PneumoScan AI - Medical Report</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      background: #f8fafc;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      z-index: 10000;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid rgba(255,255,255,0.3);
+      border-top-color: #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .loading-subtext {
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .report-container {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: white;
+      padding: 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    /* Watermark */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      font-size: 100px;
+      color: rgba(102, 126, 234, 0.03);
+      font-weight: 900;
+      pointer-events: none;
+      z-index: 0;
+      white-space: nowrap;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+      padding: 40px 50px;
+    }
+
+    .report-header {
+      text-align: center;
+      padding: 30px 0;
+      margin-bottom: 40px;
+      border-bottom: 4px double #667eea;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border-radius: 10px 10px 0 0;
+      page-break-after: avoid;
+    }
+
+    .report-logo {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.3));
+    }
+
+    .report-header h1 {
+      font-size: 2.5rem;
+      color: #667eea;
+      margin-bottom: 8px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .report-header .subtitle {
+      color: #667eea;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .report-header .description {
+      color: #64748b;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    .report-date {
+      font-size: 0.9rem;
+      color: #1e293b;
+      margin-top: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      border: 2px solid #e2e8f0;
+      display: inline-block;
+    }
+
+    .report-date strong {
+      color: #667eea;
+    }
+
+    /* Document Header Bar */
+    .doc-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #667eea;
+      color: white;
+      margin: -40px -50px 30px -50px;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .doc-header-bar .left {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .doc-header-bar .right {
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .report-section {
+      margin-bottom: 35px;
+      page-break-inside: avoid;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .report-section h2 {
+      font-size: 1.4rem;
+      color: #1e293b;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #667eea;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      font-size: 1.6rem;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .report-item {
+      padding: 15px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .report-label {
+      font-weight: 700;
+      color: #64748b;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+
+    .report-value {
+      font-size: 1.1rem;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .model-info-box {
+      background: #eef2ff;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 15px 0;
+      border-left: 5px solid #667eea;
+    }
+
+    .model-info-box p {
+      color: #1e293b;
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    .images-section {
+      margin: 35px 0;
+      page-break-before: always;
+      page-break-inside: avoid;
+    }
+
+    .images-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin: 25px 0;
+    }
+
+    .image-card {
+      text-align: center;
+      background: #f8fafc;
+      padding: 25px;
+      border-radius: 12px;
+      border: 3px solid #e2e8f0;
+      page-break-inside: avoid;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .image-card h4 {
+      color: #1e293b;
+      margin-bottom: 18px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .image-card img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      border: 3px solid white;
+      background: white;
+    }
+
+    .image-caption {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 15px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .result-box {
+      padding: 25px;
+      border-radius: 12px;
+      margin: 25px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .result-box.pneumonia {
+      background: #fee2e2;
+      border: 4px solid #dc2626;
+    }
+
+    .result-box.normal {
+      background: #dcfce7;
+      border: 4px solid #16a34a;
+    }
+
+    .result-box h3 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .result-box .probability {
+      font-size: 1.3rem;
+      margin-top: 10px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .metric-item {
+      padding: 15px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .bias-metrics-box {
+      background: #d1ecf1;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 5px solid #0c5460;
+      margin: 20px 0;
+    }
+
+    .bias-metrics-box h3 {
+      color: #0c5460;
+      margin-bottom: 15px;
+    }
+
+    .bias-metrics-box p {
+      color: #0c5460;
+      margin: 8px 0;
+      line-height: 1.7;
+    }
+
+    .recommendations-box {
+      background: #f8fafc;
+      padding: 25px;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      margin: 20px 0;
+    }
+
+    .recommendations-box h3 {
+      color: #1e293b;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    .recommendations-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .recommendations-box li {
+      padding: 10px 0;
+      padding-left: 30px;
+      position: relative;
+      color: #374151;
+      line-height: 1.7;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .recommendations-box li:last-child {
+      border-bottom: none;
+    }
+
+    .recommendations-box li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #667eea;
+    }
+
+    .report-footer {
+      margin-top: 50px;
+      padding: 40px 30px 30px 30px;
+      border-top: 4px double #667eea;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border-radius: 0 0 10px 10px;
+      page-break-inside: avoid;
+      position: relative;
+    }
+
+    .footer-logo {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.3));
+    }
+
+    .footer-text {
+      color: #64748b;
+      line-height: 1.9;
+    }
+
+    .footer-text p {
+      margin: 10px 0;
+    }
+
+    .disclaimer {
+      font-size: 0.85rem;
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 18px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border: 3px solid #fca5a5;
+      line-height: 1.8;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.1);
+    }
+
+    .report-id {
+      margin-top: 25px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      text-align: center;
+      padding: 12px;
+      background: white;
+      border-radius: 8px;
+      border: 2px dashed #e2e8f0;
+    }
+
+    /* Signature Section */
+    .signature-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 2px dashed #e2e8f0;
+    }
+
+    .signature-box {
+      text-align: center;
+    }
+
+    .signature-line {
+      margin: 20px auto 10px auto;
+      width: 200px;
+      border-bottom: 2px solid #1e293b;
+    }
+
+    .signature-name {
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 8px;
+    }
+
+    .signature-title {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .ai-seal {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 15px auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      border: 5px solid white;
+      outline: 3px solid #667eea;
+      position: relative;
+    }
+
+    .ai-seal::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: -3px;
+      bottom: -3px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255,255,255,0.5);
+    }
+
+    .verification-code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      color: #667eea;
+      background: #eef2ff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 10px;
+      border: 1px solid #c7d2fe;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      gap: 15px;
+      z-index: 1000;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-close {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-close:hover {
+      background: #dc2626;
+      transform: translateY(-2px);
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .controls { display: none; }
+      .report-container { box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Preparing Your Report...</div>
+    <div class="loading-subtext">Please wait while we generate your PDF</div>
+  </div>
+
+  <div class="report-container" id="reportContainer">
+    <div class="watermark">PNEUMOSCAN AI</div>
+    
+    <div class="content-wrapper">
+      <div class="doc-header-bar">
+        <div class="left">🫁 MEDICAL ANALYSIS REPORT</div>
+        <div class="right">Confidential • AI-Generated Document</div>
+      </div>
+
+      <div class="report-header">
+        <div class="report-logo">🫁</div>
+        <h1>PneumoScan AI</h1>
+        <p class="subtitle">Advanced Pneumonia Detection System</p>
+        <p class="description">AI-Powered Chest X-Ray Analysis • Deep Learning Technology</p>
+        <div class="report-date">
+          <strong>Report Generated:</strong> <span id="reportDate"></span>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h2><span class="section-icon">👤</span> Patient Information</h2>
+        <div class="report-grid">
+          <div class="report-item">
+            <div class="report-label">Patient Name</div>
+            <div class="report-value" id="patientName">-</div>
+          </div>
+          <div class="report-item">
+            <div class="report-label">Age</div>
+            <div class="report-value" id="patientAge">-</div>
+          </div>
+          <div class="report-item">
+            <div class="report-label">Gender</div>
+            <div class="report-value" id="patientGender">-</div>
+          </div>
+          <div class="report-item">
+            <div class="report-label">X-ray Date</div>
+            <div class="report-value" id="xrayDate">-</div>
+          </div>
+        </div>
+        <div class="report-item" style="margin-top: 15px;">
+          <div class="report-label">Reported Symptoms</div>
+          <div class="report-value" id="symptoms">-</div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h2><span class="section-icon">🤖</span> AI Model Information</h2>
+        <div class="model-info-box">
+          <p><strong>Model Used:</strong> <span id="modelName">-</span></p>
+          <p><strong>Analysis Method:</strong> Deep Learning with Convolutional Neural Networks</p>
+          <p><strong>Visualization:</strong> Grad-CAM (Gradient-weighted Class Activation Mapping)</p>
+          <p><strong>Processing Time:</strong> < 5 seconds</p>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h2><span class="section-icon">📊</span> AI Analysis Results</h2>
+        <div class="result-box" id="resultBox">
+          <h3 id="diagnosis">-</h3>
+          <p class="probability" id="probability">-</p>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <div class="report-label">Confidence Level</div>
+            <div class="report-value" id="confidence">-</div>
+          </div>
+          <div class="metric-item">
+            <div class="report-label">Prediction Score</div>
+            <div class="report-value" id="score">-</div>
+          </div>
+          <div class="metric-item">
+            <div class="report-label">Classification</div>
+            <div class="report-value" id="classification">-</div>
+          </div>
+          <div class="metric-item">
+            <div class="report-label">Analysis Timestamp</div>
+            <div class="report-value" id="timestamp">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-section images-section">
+        <h2><span class="section-icon">🔬</span> Medical Images Analysis</h2>
+        <div class="images-grid">
+          <div class="image-card">
+            <h4>📷 Original Chest X-Ray</h4>
+            <img id="originalImage" src="" alt="Original X-Ray">
+            <p class="image-caption">Patient's chest radiograph submitted for AI-powered pneumonia detection analysis</p>
+          </div>
+          <div class="image-card">
+            <h4>🔥 AI Grad-CAM Heatmap Visualization</h4>
+            <img id="gradcamImage" src="" alt="Grad-CAM Heatmap">
+            <p class="image-caption">Gradient-weighted Class Activation Map showing AI model's focus regions. Red/yellow areas indicate regions of interest that contributed to the diagnostic prediction.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-section" id="biasMetricsSection" style="display: none;">
+        <h2><span class="section-icon">📈</span> Model Performance Metrics</h2>
+        <div class="bias-metrics-box" id="biasMetrics"></div>
+      </div>
+
+      <div class="report-section">
+        <h2><span class="section-icon">💡</span> Clinical Recommendations</h2>
+        <div class="recommendations-box">
+          <h3 id="recTitle">-</h3>
+          <ul id="recommendations"></ul>
+        </div>
+      </div>
+
+      <div class="report-footer">
+        <div style="text-align: center;">
+          <div class="footer-logo">🫁</div>
+          <div class="footer-text">
+            <p style="font-weight: 700; color: #1e293b; font-size: 1.2rem;">PneumoScan AI</p>
+            <p style="font-weight: 600; color: #667eea;">Advanced Medical Imaging Analysis Platform</p>
+            <p style="font-size: 0.9rem;">Powered by Deep Learning & Artificial Intelligence</p>
+            <p style="font-size: 0.9rem;">Grad-CAM Visualization for Enhanced Interpretability</p>
+          </div>
+        </div>
+        
+        <div class="disclaimer">
+          <strong>⚠️ IMPORTANT MEDICAL DISCLAIMER:</strong><br><br>
+          This report is generated by an AI-powered system for <strong>assistance purposes only</strong>. 
+          It should <strong>NOT</strong> be used as a substitute for professional medical diagnosis or treatment. 
+          This AI system is a <strong>clinical decision support tool</strong> designed to aid healthcare professionals 
+          and should be used in conjunction with clinical judgment, patient history, and additional diagnostic tests. 
+          <strong>Always consult with a qualified healthcare provider or radiologist</strong> for proper medical 
+          evaluation, diagnosis, and treatment decisions.
+        </div>
+
+        <div class="signature-section">
+          <div class="signature-box">
+            <div class="ai-seal">🤖</div>
+            <div class="signature-name">PneumoScan AI System</div>
+            <div class="signature-title">Automated Analysis Engine v2.0</div>
+            <div class="verification-code" id="verificationCode">VERIFY: -</div>
+          </div>
+          <div class="signature-box">
+            <div class="signature-line"></div>
+            <div class="signature-name">Healthcare Provider Signature</div>
+            <div class="signature-title">Reviewed & Approved By</div>
+            <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 10px;">
+              Date: _______________
+            </div>
+          </div>
+        </div>
+        
+        <div class="report-id">
+          <strong>Report ID:</strong> <span id="reportId"></span> • 
+          <strong>Generated:</strong> <span id="footerDate"></span> • 
+          <strong>Version:</strong> 2.0.1
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-download" onclick="downloadPDF()">📄 Download PDF</button>
+    <button class="btn btn-close" onclick="window.close()">✕ Close</button>
+  </div>
+
+  <script>
+    // Get data from URL parameters or localStorage
+    function getReportData() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const dataParam = urlParams.get('data');
+      
+      if (dataParam) {
+        try {
+          return JSON.parse(decodeURIComponent(dataParam));
+        } catch (e) {
+          console.error('Failed to parse URL data:', e);
+        }
+      }
+      
+      // Fallback to localStorage
+      const storedData = localStorage.getItem('pdfReportData');
+      if (storedData) {
+        try {
+          return JSON.parse(storedData);
+        } catch (e) {
+          console.error('Failed to parse localStorage data:', e);
+        }
+      }
+      
+      return null;
+    }
+
+    // Populate report with data
+    function populateReport(data) {
+      if (!data) {
+        alert('No report data found!');
+        window.close();
+        return;
+      }
+
+      // Header
+      document.getElementById('reportDate').textContent = new Date().toLocaleString();
+      
+      // Patient Info
+      document.getElementById('patientName').textContent = data.patientName || '-';
+      document.getElementById('patientAge').textContent = data.patientAge || '-';
+      document.getElementById('patientGender').textContent = data.patientGender || '-';
+      document.getElementById('xrayDate').textContent = data.xrayDate || '-';
+      document.getElementById('symptoms').textContent = data.symptoms || 'None reported';
+      
+      // Model Info
+      document.getElementById('modelName').textContent = data.modelName || '-';
+      
+      // Images
+      const originalImg = document.getElementById('originalImage');
+      const gradcamImg = document.getElementById('gradcamImage');
+      
+      if (data.originalImage) {
+        originalImg.src = data.originalImage;
+      }
+      
+      if (data.gradcamImage) {
+        gradcamImg.src = data.gradcamImage;
+      } else {
+        gradcamImg.src = data.originalImage; // Fallback
+      }
+      
+      // Results
+      const resultBox = document.getElementById('resultBox');
+      if (data.isPneumonia) {
+        resultBox.className = 'result-box pneumonia';
+        document.getElementById('diagnosis').textContent = '⚠️ PNEUMONIA DETECTED';
+        document.getElementById('classification').textContent = 'PNEUMONIA';
+      } else {
+        resultBox.className = 'result-box normal';
+        document.getElementById('diagnosis').textContent = '✅ NORMAL - NO PNEUMONIA';
+        document.getElementById('classification').textContent = 'NORMAL';
+      }
+      
+      document.getElementById('probability').textContent = `Pneumonia Probability: ${data.probability}%`;
+      document.getElementById('confidence').textContent = data.confidence || '-';
+      document.getElementById('score').textContent = data.probability + '%';
+      
+      // Bias Metrics
+      if (data.biasMetrics) {
+        document.getElementById('biasMetricsSection').style.display = 'block';
+        document.getElementById('biasMetrics').innerHTML = data.biasMetrics;
+      }
+      
+      // Recommendations
+      document.getElementById('recTitle').textContent = data.recTitle || 'Recommendations';
+      const recList = document.getElementById('recommendations');
+      recList.innerHTML = '';
+      if (data.recommendations && Array.isArray(data.recommendations)) {
+        data.recommendations.forEach(rec => {
+          const li = document.createElement('li');
+          li.textContent = rec;
+          recList.appendChild(li);
+        });
+      }
+      
+      // Report ID
+      const reportId = 'PS-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2, 5).toUpperCase();
+      document.getElementById('reportId').textContent = reportId;
+      
+      // Verification code
+      const verificationCode = 'AI-' + btoa(reportId).substr(0, 12).toUpperCase();
+      document.getElementById('verificationCode').textContent = 'VERIFY: ' + verificationCode;
+      
+      // Timestamp
+      document.getElementById('timestamp').textContent = new Date().toLocaleTimeString();
+      document.getElementById('footerDate').textContent = new Date().toLocaleString();
+    }
+
+    // Wait for images to load
+    function waitForImages() {
+      return new Promise((resolve) => {
+        const images = document.querySelectorAll('img');
+        let loadedCount = 0;
+        const totalImages = images.length;
+
+        if (totalImages === 0) {
+          resolve();
+          return;
+        }
+
+        images.forEach(img => {
+          if (img.complete && img.naturalHeight > 0) {
+            loadedCount++;
+            if (loadedCount === totalImages) resolve();
+          } else {
+            img.onload = () => {
+              loadedCount++;
+              if (loadedCount === totalImages) resolve();
+            };
+            img.onerror = () => {
+              loadedCount++;
+              if (loadedCount === totalImages) resolve();
+            };
+          }
+        });
+      });
+    }
+
+    // Download PDF
+    async function downloadPDF() {
+      const btn = document.querySelector('.btn-download');
+      btn.disabled = true;
+      btn.textContent = '⏳ Generating PDF...';
+      
+      const element = document.getElementById('reportContainer');
+      const data = getReportData();
+      const patientName = data.patientName ? data.patientName.replace(/\s+/g, '_') : 'Patient';
+      const dateStr = new Date().toISOString().split('T')[0];
+      
+      const opt = {
+        margin: [10, 10, 10, 10],
+        filename: `PneumoScan_Report_${patientName}_${dateStr}.pdf`,
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { 
+          scale: 2,
+          useCORS: true,
+          allowTaint: true,
+          logging: false,
+          backgroundColor: '#ffffff'
+        },
+        jsPDF: { 
+          unit: 'mm', 
+          format: 'a4', 
+          orientation: 'portrait'
+        }
+      };
+
+      try {
+        await html2pdf().set(opt).from(element).save();
+        btn.textContent = '✅ Downloaded!';
+        setTimeout(() => {
+          btn.textContent = '📄 Download PDF';
+          btn.disabled = false;
+        }, 2000);
+      } catch (err) {
+        console.error('PDF generation failed:', err);
+        alert('Failed to generate PDF: ' + err.message);
+        btn.textContent = '📄 Download PDF';
+        btn.disabled = false;
+      }
+    }
+
+    // Initialize
+    window.addEventListener('load', async () => {
+      const data = getReportData();
+      populateReport(data);
+      
+      await waitForImages();
+      
+      // Hide loading overlay
+      setTimeout(() => {
+        document.getElementById('loadingOverlay').style.display = 'none';
+      }, 500);
+    });
+  </script>
+</body>
+</html>

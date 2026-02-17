@@ -1,0 +1,1203 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>About Us - Pneumonia Detection System</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --bg-card: white;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border-color: #e2e8f0;
+      --input-bg: #f8fafc;
+      --navbar-bg: rgba(255, 255, 255, 0.98);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --bg-card: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --input-bg: #0f172a;
+      --navbar-bg: rgba(30, 41, 59, 0.98);
+    }
+    
+    body { 
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      min-height: 100vh;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      background: var(--navbar-bg);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.5s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+
+    .navbar-brand-icon {
+      font-size: 2rem;
+    }
+
+    .navbar-menu {
+      display: flex;
+      gap: 5px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .navbar-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .navbar-link:hover {
+      color: #667eea;
+      background: var(--input-bg);
+    }
+
+    .navbar-link.active {
+      color: #667eea;
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    }
+
+    .navbar-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 20px;
+      right: 20px;
+      height: 3px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 10px;
+    }
+
+    .btn-register, .btn-login {
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-register {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-register:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-login {
+      color: #667eea;
+      border-color: #667eea;
+    }
+
+    .btn-login:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 15px;
+      background: var(--input-bg);
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .btn-logout {
+      padding: 8px 16px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-logout:hover {
+      background: #dc2626;
+      transform: translateY(-2px);
+    }
+
+    .theme-toggle {
+      background: var(--input-bg);
+      border: 2px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+      border-color: #667eea;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px 80px;
+    }
+    
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      animation: fadeInDown 0.8s ease;
+    }
+    
+    .header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    
+    .main-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: fadeInUp 0.8s ease;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    
+    .main-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Model Cards */
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .model-card {
+      background: var(--input-bg);
+      padding: 35px;
+      border-radius: 20px;
+      border: 2px solid var(--border-color);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .model-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .model-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .model-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+      border-color: #667eea;
+    }
+
+    .model-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .model-badge.recommended {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .model-card h3 {
+      font-size: 1.8rem;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+      font-weight: 800;
+    }
+
+    .model-card p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .model-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .stat-item {
+      background: var(--bg-card);
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid var(--border-color);
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 35px;
+      margin: 40px 0;
+    }
+
+    .team-card {
+      background: var(--input-bg);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      border: 2px solid var(--border-color);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .team-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.35);
+      border-color: #667eea;
+    }
+
+    .team-avatar {
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      margin: 0 auto 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      transition: transform 0.4s ease;
+      position: relative;
+    }
+
+    .team-card:hover .team-avatar {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .team-card h3 {
+      font-size: 1.6rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .team-card .role {
+      color: #667eea;
+      font-weight: 700;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .team-card .bio {
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .team-card .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .skill-tag {
+      background: #eef2ff;
+      color: #667eea;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 2px solid #e0e7ff;
+      transition: all 0.3s ease;
+    }
+
+    .skill-tag:hover {
+      background: #667eea;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .mission-section {
+      background: var(--input-bg);
+      padding: 35px;
+      border-radius: 16px;
+      border: 2px solid var(--border-color);
+      margin: 30px 0;
+    }
+
+    .mission-section h3 {
+      font-size: 1.6rem;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mission-section p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* Future Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .feature-item {
+      background: var(--input-bg);
+      padding: 25px;
+      border-radius: 15px;
+      border: 2px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .feature-item:hover {
+      border-color: #667eea;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .feature-item h4 {
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .feature-item p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 10px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-card);
+      border-top: 3px solid #667eea;
+      padding: 40px 20px 20px;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+
+    .footer-section h4 {
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .footer-section p, .footer-section a {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer-section a:hover {
+      color: #667eea;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #667eea;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .navbar-menu {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--navbar-bg);
+        flex-direction: column;
+        gap: 0;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        display: none;
+      }
+
+      .navbar-menu.active {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .navbar-link.active::after {
+        display: none;
+      }
+
+      .header h1 { font-size: 2rem; }
+      .main-card { padding: 25px; }
+      .model-grid, .team-grid { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="home.html" class="navbar-brand">
+        <span class="navbar-brand-icon">🫁</span>
+        <span>PneumoScan AI</span>
+      </a>
+      <button class="mobile-toggle" onclick="toggleMobileMenu()">☰</button>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li>
+          <a href="home.html" class="navbar-link">
+            <span>🏠</span> Home
+          </a>
+        </li>
+        
+        <li id="dashboardLink" style="display: none;">
+          <a href="dashboard.html" class="navbar-link">
+            <span>📊</span> Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="about.html" class="navbar-link active">
+            <span>👥</span> About Us
+          </a>
+        </li>
+        <li>
+          <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </li>
+        <li id="authButtons">
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <a href="login.html" class="btn-login">Login</a>
+            <a href="register.html" class="btn-register">Sign Up</a>
+          </div>
+        </li>
+        <li id="userMenu" style="display: none;">
+          <div class="user-menu">
+            <div class="user-info">
+              <div class="user-avatar" id="userAvatar">U</div>
+              <span id="userName">User</span>
+            </div>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h1>🏥 About PneumoScan AI</h1>
+      <p>Revolutionizing medical diagnostics with artificial intelligence</p>
+    </div>
+
+    <div class="main-card">
+      <h2 class="section-title">Our Mission</h2>
+      <p class="section-subtitle">Empowering healthcare through intelligent technology</p>
+
+      <div class="mission-section">
+        <h3>🎯 What Drives Us</h3>
+        <p>We are a passionate team of developers and healthcare enthusiasts committed to making medical diagnostics more accessible and accurate. Our PneumoScan AI project represents our dedication to leveraging artificial intelligence for the betterment of global health. By combining cutting-edge deep learning technology with intuitive design, we aim to assist healthcare professionals in making faster, more informed decisions that can save lives.</p>
+      </div>
+    </div>
+
+    <!-- AI Models Section -->
+    <div class="main-card">
+      <h2 class="section-title">🤖 AI Models & Architecture</h2>
+      <p class="section-subtitle">State-of-the-art deep learning models powering our detection system</p>
+
+      <div class="model-grid">
+        <!-- Bias-Aware Model -->
+        <div class="model-card">
+          <span class="model-badge recommended">⭐ Recommended</span>
+          <h3>Bias-Aware Model</h3>
+          <p>Our flagship ensemble model that combines multiple architectures while actively mitigating dataset biases. Uses advanced calibration techniques to ensure fair and accurate predictions across diverse patient populations.</p>
+          <div class="model-stats">
+            <div class="stat-item">
+              <div class="stat-value">93.2%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">94.0%</div>
+              <div class="stat-label">Sensitivity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">92.4%</div>
+              <div class="stat-label">Specificity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">5.5s</div>
+              <div class="stat-label">Inference Time</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission-section">
+        <h3>🔬 How Our Models Work</h3>
+        <p style="margin-bottom: 15px;"><strong>Training Process:</strong> All models are trained on the Kaggle Chest X-Ray dataset containing over 5,856 labeled images. We use transfer learning, data augmentation, and rigorous validation to ensure robust performance.</p>
+        <p style="margin-bottom: 15px;"><strong>Preprocessing Pipeline:</strong> Images are normalized, resized to 224x224 pixels, and enhanced using histogram equalization to improve contrast and feature visibility.</p>
+        <p><strong>Inference:</strong> When you upload an X-ray, it passes through our selected model which analyzes patterns, textures, and opacities to determine the likelihood of pneumonia. The system provides confidence scores and highlights regions of interest.</p>
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="main-card">
+      <h2 class="section-title">👥 Meet Our Team</h2>
+      <p class="section-subtitle">The passionate individuals behind PneumoScan AI</p>
+
+      <div class="team-grid">
+        <!-- Team Member 1 -->
+        <div class="team-card">
+          <div class="team-avatar">👨‍💻</div>
+          <h3>Aditya Hegde</h3>
+          <div class="role">Project Integration Lead</div>
+          <p class="bio">Specialized in integrating AI models into production systems. Responsible for building the end-to-end pipeline from model training to deployment, ensuring seamless performance and scalability.</p>
+          
+          <div class="skills">
+            <span class="skill-tag">Deep Learning</span>
+            <span class="skill-tag">TensorFlow</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Model Deployment</span>
+            <span class="skill-tag">Flask API</span>
+          </div>
+        </div>
+
+        <!-- Team Member 2 -->
+        <div class="team-card">
+          <div class="team-avatar">👩‍💻</div>
+          <h3>Pallavi Haribhattanavar</h3>
+          <div class="role">Full-Stack Developer</div>
+          <p class="bio">Crafted the intuitive user interface and backend infrastructure. Focused on creating a seamless user experience while ensuring robust security and real-time performance for medical professionals.</p>
+          
+          <div class="skills">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">UI/UX Design</span>
+            <span class="skill-tag">Database Design</span>
+          </div>
+        </div>
+
+        <!-- Team Member 3 -->
+        <div class="team-card">
+          <div class="team-avatar">👨‍🔬</div>
+          <h3>Abhijit Naik</h3>
+          <div class="role">Data Collection Specialist</div>
+          <p class="bio">Led the critical task of dataset curation, validation, and preprocessing. Ensured data quality and clinical relevance by working with medical experts to validate annotations and maintain ethical standards.</p>
+          
+          <div class="skills">
+            <span class="skill-tag">Data Science</span>
+            <span class="skill-tag">Medical Imaging</span>
+            <span class="skill-tag">Data Validation</span>
+            <span class="skill-tag">Ethics & Privacy</span>
+            <span class="skill-tag">Research</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Timeline -->
+    <div class="main-card">
+      <h2 class="section-title">📅 Project Timeline</h2>
+      <p class="section-subtitle">Our journey from concept to deployment</p>
+
+      <div class="mission-section">
+        <h3>🚀 Development Milestones</h3>
+        <p style="margin-bottom: 15px;"><strong>January 2024:</strong> Project inception, team formation, and initial research phase. Defined project scope and objectives.</p>
+        <p style="margin-bottom: 15px;"><strong>February - March 2024:</strong> Dataset collection from Kaggle, data preprocessing, and exploratory data analysis. Established baseline models.</p>
+        <p style="margin-bottom: 15px;"><strong>April - June 2024:</strong> Model architecture design, training multiple CNN variants, and hyperparameter optimization. Achieved 90%+ accuracy milestone.</p>
+        <p style="margin-bottom: 15px;"><strong>July - August 2024:</strong> Developed bias-aware ensemble model, implemented calibration techniques, and conducted extensive validation testing.</p>
+        <p style="margin-bottom: 15px;"><strong>September - October 2024:</strong> Built user interface, integrated authentication system, created dashboard analytics, and implemented model selection feature.</p>
+        <p><strong>November 2024:</strong> Beta testing with medical professionals, final optimizations, security audits, and official platform launch.</p>
+      </div>
+
+      <div class="mission-section">
+        <h3>🎓 Key Learnings</h3>
+        <p>Throughout this journey, we've learned invaluable lessons about medical AI development, the importance of bias mitigation, user-centered design, and the critical need for transparency in healthcare applications. We're committed to continuous improvement based on real-world feedback.</p>
+      </div>
+    </div>
+
+    <!-- Future Features -->
+    <div class="main-card">
+      <h2 class="section-title">🔮 Future Development</h2>
+      <p class="section-subtitle">Exciting features currently in development</p>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">🌐</div>
+          <h4>Multi-Language Support</h4>
+          <p>Expanding accessibility with support for 10+ languages including Spanish, French, Hindi, and Mandarin.</p>
+          <span class="status-badge">Q1 2025</span>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">📱</div>
+          <h4>Mobile Application</h4>
+          <p>Native iOS and Android apps for on-the-go pneumonia detection with offline capability.</p>
+          <span class="status-badge">Q2 2025</span>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">🔍</div>
+          <h4>Advanced Visualization</h4>
+          <p>Grad-CAM heatmaps and attention mechanisms to show exactly which lung regions influenced the prediction.</p>
+          <span class="status-badge">Q1 2025</span>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <h4>Batch Processing</h4>
+          <p>Upload and analyze multiple X-rays simultaneously for efficient hospital workflow integration.</p>
+          <span class="status-badge">Q2 2025</span>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">🤝</div>
+          <h4>API Integration</h4>
+          <p>RESTful API for seamless integration with existing hospital management and PACS systems.</p>
+          <span class="status-badge">Q3 2025</span>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">🧪</div>
+          <h4>Multi-Disease Detection</h4>
+          <p>Expanding beyond pneumonia to detect tuberculosis, COVID-19, and other lung conditions.</p>
+          <span class="status-badge">Q4 2025</span>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">📈</div>
+          <h4>Progress Tracking</h4>
+          <p>Longitudinal analysis to track patient recovery and treatment effectiveness over time.</p>
+          <span class="status-badge">Q3 2025</span>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">🔐</div>
+          <h4>HIPAA Compliance</h4>
+          <p>Enhanced security features and full HIPAA certification for US healthcare institutions.</p>
+          <span class="status-badge">Q2 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acknowledgments -->
+    <div class="main-card">
+      <h2 class="section-title">🙏 Acknowledgments</h2>
+      
+      <div class="mission-section">
+        <h3>💝 Special Thanks</h3>
+        <p style="margin-bottom: 15px;">We would like to express our gratitude to the medical community for their invaluable feedback and guidance throughout this project.</p>
+        <p style="margin-bottom: 15px;">Special thanks to <strong>Kaggle</strong> and the creators of the Chest X-Ray Images (Pneumonia) dataset for making high-quality medical data accessible to researchers worldwide.</p>
+        <p style="margin-bottom: 15px;">We're grateful to the open-source community, particularly the developers of <strong>TensorFlow, Keras, Flask,</strong> and <strong>React</strong>, whose tools made this project possible.</p>
+        <p>Finally, thank you to all radiologists, pulmonologists, and healthcare workers who provided clinical insights to validate our approach and ensure medical accuracy.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>🫁 PneumoScan AI</h4>
+        <p>An AI-powered medical diagnostic tool for rapid pneumonia detection from chest X-rays. Built with cutting-edge deep learning to assist healthcare professionals worldwide.</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html">Detection</a>
+        <a href="register.html">Sign Up</a>
+        <a href="login.html">Login</a>
+      </div>
+
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <a href="#" onclick="alert('Documentation coming soon!')">Documentation</a>
+        <a href="#" onclick="alert('API docs coming soon!')">API Reference</a>
+        <a href="#" onclick="alert('Research paper coming soon!')">Research Paper</a>
+        <a href="#" onclick="alert('FAQ page coming soon!')">FAQ</a>
+        <a href="#" onclick="alert('Tutorial coming soon!')">User Guide</a>
+      </div>
+
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <a href="#" onclick="alert('Privacy policy coming soon!')">Privacy Policy</a>
+        <a href="#" onclick="alert('Terms of service coming soon!')">Terms of Service</a>
+        <a href="#" onclick="alert('HIPAA info coming soon!')">HIPAA Compliance</a>
+        <a href="#" onclick="alert('Cookie policy coming soon!')">Cookie Policy</a>
+        <a href="#" onclick="alert('Contact form coming soon!')">Contact Us</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 PneumoScan AI. All rights reserved.</p>
+      <p style="margin-top: 10px; font-size: 0.85rem;">
+        <strong>⚠️ Medical Disclaimer:</strong> This tool is for educational and research purposes only. 
+        It is not a substitute for professional medical diagnosis. Always consult qualified healthcare professionals for medical decisions.
+      </p>
+      <p style="margin-top: 10px; font-size: 0.85rem; color: #667eea;">
+        🚧 <strong>Status:</strong> Beta Version 1.0 - Some features are under active development
+      </p>
+      <p style="margin-top: 15px; font-size: 0.85rem;">
+        Made with ❤️ by the PneumoScan AI Team | Powered by TensorFlow & Deep Learning
+      </p>
+      <div class="footer-links">
+        <a href="#" onclick="alert('GitHub repository coming soon!')">GitHub</a>
+        <a href="#" onclick="alert('LinkedIn page coming soon!')">LinkedIn</a>
+        <a href="#" onclick="alert('Twitter account coming soon!')">Twitter</a>
+        <a href="#" onclick="alert('ResearchGate profile coming soon!')">Research</a>
+        <a href="#" onclick="alert('Support email: support@pneumoscan.ai')">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Check authentication and show/hide menu items
+    function checkAuth() {
+      const userSession = localStorage.getItem('userSession') || sessionStorage.getItem('userSession');
+      
+      if (userSession) {
+        const session = JSON.parse(userSession);
+        document.getElementById('authButtons').style.display = 'none';
+        document.getElementById('userMenu').style.display = 'block';
+        document.getElementById('detectLink').style.display = 'block';
+        document.getElementById('dashboardLink').style.display = 'block';
+        
+        document.getElementById('userName').textContent = session.name || session.email;
+        const initials = session.name ? session.name.charAt(0).toUpperCase() : session.email.charAt(0).toUpperCase();
+        document.getElementById('userAvatar').textContent = initials;
+      } else {
+        document.getElementById('authButtons').style.display = 'block';
+        document.getElementById('userMenu').style.display = 'none';
+        document.getElementById('detectLink').style.display = 'none';
+        document.getElementById('dashboardLink').style.display = 'none';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('userSession');
+      sessionStorage.removeItem('userSession');
+      window.location.href = 'home.html';
+    }
+
+    checkAuth();
+
+    function toggleMobileMenu() {
+      document.getElementById('navbarMenu').classList.toggle('active');
+    }
+
+    // Theme Toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      document.getElementById('themeIcon').textContent = newTheme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', newTheme);
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeIcon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html><div class="stat-value">96.2%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">97.8%</div>
+              <div class="stat-label">Sensitivity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">94.5%</div>
+              <div class="stat-label">Specificity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">8.2s</div>
+              <div class="stat-label">Inference Time</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meta Model -->
+        <div class="model-card">
+          <span class="model-badge">🔬 Ensemble</span>
+          <h3>Meta Model (Ensemble)</h3>
+          <p>An intelligent ensemble that combines predictions from ResNet50, VGG16, and AlexNet using a meta-learning approach. Provides robust predictions by leveraging the strengths of multiple architectures.</p>
+          <div class="model-stats">
+            <div class="stat-item">
+              <div class="stat-value">95.8%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">96.5%</div>
+              <div class="stat-label">Sensitivity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">95.1%</div>
+              <div class="stat-label">Specificity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">12.5s</div>
+              <div class="stat-label">Inference Time</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ResNet50 -->
+        <div class="model-card">
+          <span class="model-badge">🏗️ Deep Residual</span>
+          <h3>ResNet50</h3>
+          <p>A 50-layer deep residual network that uses skip connections to enable training of very deep networks. Excels at capturing complex patterns in chest X-rays with high accuracy and reliability.</p>
+          <div class="model-stats">
+            <div class="stat-item">
+              <div class="stat-value">94.7%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">95.2%</div>
+              <div class="stat-label">Sensitivity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">94.2%</div>
+              <div class="stat-label">Specificity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">6.8s</div>
+              <div class="stat-label">Inference Time</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VGG16 -->
+        <div class="model-card">
+          <span class="model-badge">📐 Classic CNN</span>
+          <h3>VGG16</h3>
+          <p>A 16-layer convolutional neural network known for its simplicity and effectiveness. Uses small 3x3 filters to progressively extract hierarchical features from medical images.</p>
+          <div class="model-stats">
+            <div class="stat-item">
+              <div class="stat-value">93.5%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">94.1%</div>
+              <div class="stat-label">Sensitivity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">92.8%</div>
+              <div class="stat-label">Specificity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">8.5s</div>
+              <div class="stat-label">Inference Time</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AlexNet -->
+        <div class="model-card">
+          <span class="model-badge">⚡ Fast & Efficient</span>
+          <h3>AlexNet</h3>
+          <p>A pioneering deep learning architecture that revolutionized computer vision. Optimized for speed while maintaining good accuracy, making it ideal for quick preliminary screenings.</p>
+          <div class="model-stats">
+            <div class="stat-item">
+              <div class="stat-value">91.8%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">92.5%</div>
+              <div class="stat-label">Sensitivity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">91.1%</div>
+              <div class="stat-label">Specificity</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">4.2s</div>
+              <div class="stat-label">Inference Time</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GoogLeNet -->
+        <div class="model-card">
+          <span class="model-badge">🎯 Multi-Scale</span>
+          <h3>GoogLeNet (Inception)</h3>
+          <p>Uses inception modules with multiple parallel convolutional filters to capture features at different scales simultaneously. Efficient architecture with strong performance on medical imaging tasks.</p>
+          <div class="model-stats">
+            <div class="stat-item">

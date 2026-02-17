@@ -1,0 +1,2117 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Pneumonia Detection System - AI-Powered Analysis</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --bg-card: white;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border-color: #e2e8f0;
+      --input-bg: #f8fafc;
+      --navbar-bg: rgba(255, 255, 255, 0.98);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --bg-card: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --input-bg: #0f172a;
+      --navbar-bg: rgba(30, 41, 59, 0.98);
+    }
+    
+    body { 
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      min-height: 100vh;
+      background: var(--bg-primary);
+      transition: all 0.3s ease;
+      color: var(--text-primary);
+    }
+    
+    body.pneumonia-alert {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      animation: pulseRed 2s ease-in-out infinite;
+    }
+    
+    body.normal-clear {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    
+    @keyframes pulseRed {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.15); }
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      background: var(--navbar-bg);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.5s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .navbar-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+
+    .navbar-menu {
+      display: flex;
+      gap: 5px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .navbar-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .navbar-link:hover {
+      color: #667eea;
+      background: var(--input-bg);
+    }
+
+    .navbar-link.active {
+      color: #667eea;
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    }
+
+    .theme-toggle {
+      background: var(--input-bg);
+      border: 2px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      margin-left: 10px;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+      border-color: #667eea;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+    
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      animation: fadeInDown 0.8s ease;
+    }
+    
+    .header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .content-wrapper {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 25px;
+    }
+    
+    .main-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: fadeInUp 0.8s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .main-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    /* Model Selector */
+    .model-selector {
+      background: var(--input-bg);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      border: 2px solid var(--border-color);
+    }
+
+    .model-selector label {
+      display: block;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .model-selector select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .model-selector select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    /* Patient Info Form */
+    .patient-info-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+      height: fit-content;
+    }
+
+    .patient-info-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #10b981, #059669);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+    .form-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .symptoms-checklist {
+      display: grid;
+      gap: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: var(--input-bg);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .checkbox-item:hover {
+      background: #eef2ff;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: #667eea;
+    }
+
+    .checkbox-item label {
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    /* History Sidebar */
+    .history-section {
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 2px dashed var(--border-color);
+    }
+
+    .history-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-list {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      background: var(--input-bg);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      border: 2px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .history-item:hover {
+      border-color: #667eea;
+      transform: translateX(5px);
+    }
+
+    .history-item-header {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    .history-item-details {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .history-item-result {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .result-pneumonia {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .result-normal {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+    
+    .upload-zone {
+      border: 3px dashed var(--border-color);
+      border-radius: 16px;
+      padding: 50px 30px;
+      text-align: center;
+      background: var(--input-bg);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .upload-zone:hover {
+      border-color: #667eea;
+      background: #eef2ff;
+      transform: translateY(-2px);
+    }
+
+    .upload-zone.dragging {
+      border-color: #764ba2;
+      background: #e8e9ff;
+      transform: scale(1.02);
+    }
+    
+    .upload-zone.has-file {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+    
+    .upload-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      opacity: 0.6;
+    }
+    
+    .upload-zone h3 {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .upload-zone p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    
+    input[type="file"] {
+      display: none;
+    }
+    
+    .file-label {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .file-label:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+    
+    .preview-container {
+      margin-top: 30px;
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .preview-container.show {
+      display: block;
+    }
+    
+    .preview-wrapper {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+    
+    .preview-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .preview-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .preview-wrapper:hover .preview-overlay {
+      opacity: 1;
+    }
+    
+    .preview-info {
+      color: white;
+      font-size: 0.9rem;
+    }
+    
+    .action-bar {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 14px 32px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .btn-predict {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-predict:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(102, 126, 234, 0.5);
+    }
+    
+    .btn-predict:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .btn-reset {
+      background: #f1f5f9;
+      color: #475569;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .btn-reset:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-pdf:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(239, 68, 68, 0.5);
+    }
+
+    .btn-zoom {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: white;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-zoom:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(245, 158, 11, 0.5);
+    }
+    
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .result-section {
+      margin-top: 40px;
+      display: none;
+      animation: slideUp 0.6s ease;
+    }
+    
+    .result-section.show {
+      display: block;
+    }
+    
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .alert-banner {
+      padding: 30px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .alert-pneumonia {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: white;
+      box-shadow: 0 10px 40px rgba(220, 38, 38, 0.4);
+      animation: alertPulse 1.5s ease-in-out infinite;
+    }
+    
+    .alert-normal {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      box-shadow: 0 10px 40px rgba(16, 185, 129, 0.4);
+    }
+    
+    .alert-uncertain {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: white;
+      box-shadow: 0 10px 40px rgba(245, 158, 11, 0.4);
+    }
+    
+    @keyframes alertPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    
+    .alert-icon {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    .stat-card {
+      background: var(--input-bg);
+      padding: 25px;
+      border-radius: 16px;
+      border: 2px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+    
+    .stat-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    
+    .stat-bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1), background 0.6s ease;
+      border-radius: 10px;
+    }
+
+    .clinical-context, .bias-metrics {
+      padding: 25px;
+      border-radius: 16px;
+      margin: 25px 0;
+      border-left: 6px solid;
+    }
+
+    .clinical-context {
+      background: #fff3cd;
+      border-color: #ffc107;
+    }
+
+    .clinical-context h3 {
+      color: #856404;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .clinical-context p, .clinical-context li {
+      color: #856404;
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    .bias-metrics {
+      background: #d1ecf1;
+      border-color: #0c5460;
+    }
+
+    .bias-metrics h3 {
+      color: #0c5460;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .bias-metrics p {
+      color: #0c5460;
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+    
+    .recommendation-box {
+      margin-top: 30px;
+      padding: 25px;
+      border-radius: 16px;
+      border-left: 6px solid;
+    }
+    
+    .rec-pneumonia {
+      background: #fef2f2;
+      border-color: #dc2626;
+    }
+    
+    .rec-normal {
+      background: #f0fdf4;
+      border-color: #10b981;
+    }
+    
+    .rec-uncertain {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+    
+    .recommendation-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+    }
+    
+    .recommendation-box ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .recommendation-box li {
+      padding: 8px 0;
+      padding-left: 28px;
+      position: relative;
+      color: #374151;
+      line-height: 1.6;
+    }
+    
+    .recommendation-box li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    
+    .rec-pneumonia li::before { color: #dc2626; }
+    .rec-normal li::before { color: #10b981; }
+    .rec-uncertain li::before { color: #f59e0b; }
+    
+    .error-message {
+      margin-top: 20px;
+      padding: 20px;
+      background: #fef2f2;
+      border: 2px solid #fca5a5;
+      border-radius: 12px;
+      color: #991b1b;
+      display: none;
+    }
+    
+    .error-message.show {
+      display: block;
+      animation: shake 0.5s ease;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    
+    .technical-details {
+      margin-top: 30px;
+      padding: 20px;
+      background: var(--input-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .technical-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 10px;
+      user-select: none;
+    }
+    
+    .technical-details summary:hover {
+      color: var(--text-primary);
+    }
+    
+    .technical-details pre {
+      margin-top: 15px;
+      padding: 15px;
+      background: var(--bg-card);
+      border-radius: 8px;
+      overflow: auto;
+      max-height: 300px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    /* Fullscreen Modal */
+    .fullscreen-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 10000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .fullscreen-modal.show {
+      display: block;
+    }
+
+    .fullscreen-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .fullscreen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      color: white;
+    }
+
+    .fullscreen-header h2 {
+      font-size: 1.8rem;
+    }
+
+    .close-fullscreen {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .close-fullscreen:hover {
+      background: #dc2626;
+      transform: scale(1.05);
+    }
+
+    .fullscreen-images {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 20px;
+      overflow: auto;
+    }
+
+    .fullscreen-image-wrapper {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fullscreen-image-wrapper h3 {
+      color: white;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    .fullscreen-image-wrapper img {
+      max-width: 100%;
+      max-height: calc(100vh - 200px);
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .fullscreen-image-wrapper p {
+      color: #94a3b8;
+      margin-top: 15px;
+      text-align: center;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    /* PDF Report Styles */
+    #reportContent {
+      display: none;
+    }
+
+    .report-container {
+      background: white;
+      padding: 40px;
+      color: #000;
+    }
+
+    .report-header {
+      text-align: center;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .report-header h1 {
+      font-size: 2rem;
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+
+    .report-section {
+      margin-bottom: 25px;
+    }
+
+    .report-section h2 {
+      font-size: 1.4rem;
+      color: #1e293b;
+      margin-bottom: 15px;
+      border-left: 4px solid #667eea;
+      padding-left: 12px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .report-item {
+      padding: 10px;
+      background: #f8fafc;
+      border-radius: 8px;
+    }
+
+    .report-label {
+      font-weight: 700;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    .report-value {
+      font-size: 1.1rem;
+      color: #1e293b;
+    }
+
+    .report-result-box {
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .report-result-box.pneumonia {
+      background: #fee2e2;
+      border: 3px solid #dc2626;
+    }
+
+    .report-result-box.normal {
+      background: #dcfce7;
+      border: 3px solid #16a34a;
+    }
+
+    .report-images-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .report-image-card {
+      text-align: center;
+      background: #f8fafc;
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .report-image-card h4 {
+      color: #1e293b;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .report-image-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .report-footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .report-footer-logo {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .report-footer-text {
+      color: #64748b;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .report-model-info {
+      background: #eef2ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      border-left: 4px solid #667eea;
+    }
+
+    .report-model-info p {
+      color: #1e293b;
+      margin: 5px 0;
+    }
+    #reportContent img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .report-image-card img {
+    page-break-inside: avoid !important;
+  }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @media (max-width: 1200px) {
+      .content-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .patient-info-card {
+        order: -1;
+      }
+
+      .fullscreen-images {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .navbar-menu {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--navbar-bg);
+        flex-direction: column;
+        gap: 0;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        display: none;
+      }
+
+      .navbar-menu.active {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .header h1 { font-size: 2rem; }
+      .main-card { padding: 25px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .action-bar { 
+        flex-direction: column;
+        width: 100%;
+      }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <span style="font-size: 2rem;">🫁</span>
+        <span>PneumoScan AI</span>
+      </a>
+      <button class="mobile-toggle" onclick="toggleMobileMenu()">☰</button>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="dashboard.html" class="navbar-link active"><span>📊</span> Dashboard</a></li>
+        <li>
+          <a href="index.html" class="navbar-link active">
+            <span>🔍</span> Detection
+          </a>
+        </li>
+        <li>
+          <a href="home.html" class="navbar-link">
+            <span>🏠</span> Home
+          </a>
+        </li>
+        <li>
+          <a href="about.html" class="navbar-link">
+            <span>👥</span> About Us
+          </a>
+        </li>
+        <li>
+          <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </li>
+        <li>
+     <div style="display: flex; align-items: center; gap: 10px;">
+       <div class="user-info" style="padding: 8px 15px; background: var(--input-bg); border-radius: 10px; border: 2px solid var(--border-color); display: flex; align-items: center; gap: 10px;">
+         <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.1rem;" id="userAvatar">U</div>
+         <span id="userName" style="color: var(--text-primary); font-weight: 600;">User</span>
+       </div>
+       <button class="btn-logout" onclick="logout()" style="padding: 8px 16px; background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">🚪 Logout</button>
+     </div>
+   </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h1><span style="font-size: 3rem;">🫁</span> AI-Powered Pneumonia Detection</h1>
+      <p>Advanced deep learning analysis with Grad-CAM visualization and clinical insights</p>
+    </div>
+
+    <div class="content-wrapper">
+      <!-- Patient Info Sidebar -->
+      <div class="patient-info-card">
+        <h2 class="form-title">📋 Patient Information</h2>
+        
+        <form id="patientForm">
+          <div class="form-group">
+            <label class="form-label">Patient Name *</label>
+            <input type="text" class="form-input" id="patientName" placeholder="Enter full name" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Age *</label>
+            <input type="number" class="form-input" id="patientAge" placeholder="Enter age" min="0" max="120" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Gender *</label>
+            <select class="form-select" id="patientGender" required>
+              <option value="">Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">X-ray Date *</label>
+            <input type="date" class="form-input" id="xrayDate" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Symptoms</label>
+            <div class="symptoms-checklist">
+              <div class="checkbox-item">
+                <input type="checkbox" id="symptom1" value="Cough">
+                <label for="symptom1">Persistent Cough</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="symptom2" value="Fever">
+                <label for="symptom2">Fever</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="symptom3" value="Breathing">
+                <label for="symptom3">Difficulty Breathing</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="symptom4" value="Chest Pain">
+                <label for="symptom4">Chest Pain</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="symptom5" value="Fatigue">
+                <label for="symptom5">Fatigue</label>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- History Section -->
+        <div class="history-section">
+          <h3 class="history-title">📜 Analysis History</h3>
+          <div class="history-list" id="historyList">
+            <p style="text-align: center; color: var(--text-secondary); font-size: 0.9rem;">No previous analyses</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Detection Area -->
+      <div class="main-card">
+        <!-- Model Selector -->
+        <div class="model-selector">
+          <label for="modelSelect">🤖 Select AI Model:</label>
+          <select id="modelSelect">
+            <option value="bias_aware_pneumonia_model.h5">Bias-Aware Model (Recommended - Highest Accuracy)</option>
+            <option value="meta_model_stacked.h5">Meta Model (Ensemble)</option>
+            <option value="resnet_full_model.h5">ResNet50</option>
+            <option value="vgg16.h5">VGG16+VGG19</option>
+            <option value="alexnet.h5">AlexNet</option>
+            <option value="googlenet.h5">GoogLeNet</option>
+          </select>
+        </div>
+
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon">📁</div>
+          <h3>Upload Chest X-ray Image</h3>
+          <p>Drag & drop or click to browse • Support for PNG, JPG, JPEG • Max 5 MB</p>
+          <label for="fileInput" class="file-label">
+            Choose X-ray Image
+          </label>
+          <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <div class="preview-container" id="previewContainer">
+          <div class="preview-wrapper">
+            <img id="previewImg" class="preview-img" alt="X-ray preview">
+            <div class="preview-overlay">
+              <div class="preview-info" id="previewInfo">Image loaded</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-bar" id="actionBar" style="display: none;">
+          <button class="btn btn-predict" id="predictBtn">
+            <span>🔍 Analyze X-ray</span>
+          </button>
+          <button class="btn btn-reset" id="resetBtn">
+            <span>🔄 Upload New Image</span>
+          </button>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="result-section" id="resultSection">
+          <div class="action-bar">
+            <button class="btn btn-pdf" id="pdfBtn" onclick="generatePDF()">
+              <span>📄 Download Report</span>
+            </button>
+            <button class="btn btn-zoom" id="zoomBtn" onclick="openFullscreen()">
+              <span>🔍 View Fullscreen</span>
+            </button>
+          </div>
+
+          <div class="alert-banner" id="alertBanner">
+            <span class="alert-icon" id="alertIcon"></span>
+            <div id="alertText"></div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Pneumonia Probability</div>
+              <div class="stat-value" id="probValue">0%</div>
+              <div class="stat-bar">
+                <div class="stat-bar-fill" id="probBar"></div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Confidence Level</div>
+              <div class="stat-value" id="confidenceValue">--</div>
+              <div class="stat-bar">
+                <div class="stat-bar-fill" id="confidenceBar"></div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Classification</div>
+              <div class="stat-value" id="classValue">--</div>
+            </div>
+
+            <div class="stat-card" id="thresholdCard" style="display: none;">
+              <div class="stat-label">Threshold Used</div>
+              <div class="stat-value" id="thresholdValue">--</div>
+            </div>
+          </div>
+
+          <!-- Clinical Context Section -->
+          <div id="clinicalContextSection" style="display: none;"></div>
+
+          <!-- Bias Metrics Section -->
+          <div id="biasMetricsSection" style="display: none;"></div>
+
+          <div class="recommendation-box" id="recommendationBox">
+            <h3><span id="recIcon"></span> <span id="recTitle"></span></h3>
+            <ul id="recList"></ul>
+          </div>
+
+          <details class="technical-details">
+            <summary>📊 Technical Details & Raw Response</summary>
+            <pre id="rawData"></pre>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Modal -->
+  <div class="fullscreen-modal" id="fullscreenModal">
+    <div class="fullscreen-content">
+      <div class="fullscreen-header">
+        <h2>🔬 Detailed Analysis View</h2>
+        <button class="close-fullscreen" onclick="closeFullscreen()">✕ Close</button>
+      </div>
+      <div class="fullscreen-images">
+        <div class="fullscreen-image-wrapper">
+          <h3>📷 Original X-ray</h3>
+          <img id="fullscreenOriginal" src="" alt="Original X-ray">
+        </div>
+        <div class="fullscreen-image-wrapper">
+          <h3>🔥 GradCAM Heatmap</h3>
+          <img id="fullscreenGradcam" src="" alt="GradCAM Heatmap">
+          <p>Red/yellow areas indicate regions the AI model focused on when making its prediction. Higher intensity shows stronger contribution to the diagnosis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden PDF Report Content -->
+  <div id="reportContent">
+    <div class="report-container">
+      <div class="report-header">
+        <div class="report-footer-logo">🫁</div>
+        <h1>PneumoScan AI</h1>
+        <p style="color: #667eea; font-size: 1.2rem; font-weight: 600; margin: 5px 0;">Advanced Pneumonia Detection System</p>
+        <p style="color: #64748b; margin-top: 10px;">AI-Powered Chest X-Ray Analysis with Deep Learning</p>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 15px; padding-top: 15px; border-top: 2px solid #e2e8f0;">
+          <strong>Report Generated:</strong> <span id="reportDate"></span>
+        </p>
+      </div>
+
+      <div class="report-section">
+        <h2>👤 Patient Information</h2>
+        <div class="report-grid">
+          <div class="report-item">
+            <div class="report-label">Patient Name</div>
+            <div class="report-value" id="reportPatientName">-</div>
+          </div>
+          <div class="report-item">
+            <div class="report-label">Age</div>
+            <div class="report-value" id="reportPatientAge">-</div>
+          </div>
+          <div class="report-item">
+            <div class="report-label">Gender</div>
+            <div class="report-value" id="reportPatientGender">-</div>
+          </div>
+          <div class="report-item">
+            <div class="report-label">X-ray Date</div>
+            <div class="report-value" id="reportXrayDate">-</div>
+          </div>
+        </div>
+        <div class="report-item" style="margin-top: 15px;">
+          <div class="report-label">Reported Symptoms</div>
+          <div class="report-value" id="reportSymptoms">-</div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h2>🤖 AI Model Information</h2>
+        <div class="report-model-info">
+          <p><strong>Model Used:</strong> <span id="reportModel">-</span></p>
+          <p><strong>Analysis Method:</strong> Deep Learning with Convolutional Neural Networks</p>
+          <p><strong>Visualization:</strong> Grad-CAM (Gradient-weighted Class Activation Mapping)</p>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h2>🔬 Medical Images</h2>
+        <div class="report-images-grid">
+          <div class="report-image-card">
+            <h4>📷 Original Chest X-Ray</h4>
+            <img id="reportOriginalImage" src="" alt="Original X-Ray">
+            <p style="font-size: 0.85rem; color: #64748b; margin-top: 10px;">
+              Patient's chest radiograph submitted for analysis
+            </p>
+          </div>
+          <div class="report-image-card">
+            <h4>🔥 AI Grad-CAM Heatmap</h4>
+            <img id="reportGradcamImage" src="" alt="Grad-CAM Heatmap">
+            <p style="font-size: 0.85rem; color: #64748b; margin-top: 10px;">
+              Red/yellow areas show AI focus regions during prediction
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h2>📊 AI Analysis Results</h2>
+        <div class="report-result-box" id="reportResultBox">
+          <h3 style="font-size: 1.8rem; margin-bottom: 10px;" id="reportDiagnosis">-</h3>
+          <p style="font-size: 1.2rem;" id="reportProbability">-</p>
+        </div>
+        <div class="report-grid">
+          <div class="report-item">
+            <div class="report-label">Confidence Level</div>
+            <div class="report-value" id="reportConfidence">-</div>
+          </div>
+          <div class="report-item">
+            <div class="report-label">Prediction Score</div>
+            <div class="report-value" id="reportScore">-</div>
+          </div>
+          <div class="report-item">
+            <div class="report-label">Classification</div>
+            <div class="report-value" id="reportClassification">-</div>
+          </div>
+          <div class="report-item">
+            <div class="report-label">Analysis Time</div>
+            <div class="report-value">< 5 seconds</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="report-section" id="reportBiasMetricsSection" style="display: none;">
+        <h2>📈 Model Performance Metrics</h2>
+        <div style="background: #d1ecf1; padding: 15px; border-radius: 8px; border-left: 4px solid #0c5460;">
+          <div id="reportBiasMetrics"></div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h2>💡 Clinical Recommendations</h2>
+        <div id="reportRecommendations" style="padding: 15px; background: #f8fafc; border-radius: 8px; line-height: 1.8;">
+        </div>
+      </div>
+
+      <div class="report-footer">
+        <div class="report-footer-logo">🫁</div>
+        <div class="report-footer-text">
+          <p style="font-weight: 700; color: #1e293b; margin-bottom: 10px;">PneumoScan AI - Advanced Medical Imaging Analysis</p>
+          <p style="margin-bottom: 5px;">Powered by Deep Learning & Artificial Intelligence</p>
+          <p style="margin-bottom: 15px;">Grad-CAM Visualization for Enhanced Interpretability</p>
+          <p style="font-size: 0.85rem; color: #991b1b; background: #fee2e2; padding: 12px; border-radius: 8px; margin-top: 15px; border: 2px solid #fca5a5;">
+            <strong>⚠️ MEDICAL DISCLAIMER:</strong> This report is generated by an AI system for assistance purposes only. 
+            It should NOT replace professional medical diagnosis. Please consult with a qualified healthcare 
+            provider or radiologist for proper medical evaluation and treatment decisions. This AI system is a 
+            decision support tool and should be used in conjunction with clinical judgment.
+          </p>
+          <p style="margin-top: 15px; font-size: 0.8rem; color: #94a3b8;">
+            Report ID: <span id="reportId"></span> • Generated by PneumoScan AI v2.0
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const uploadZone = document.getElementById('uploadZone');
+    const previewContainer = document.getElementById('previewContainer');
+    const previewImg = document.getElementById('previewImg');
+    const previewInfo = document.getElementById('previewInfo');
+    const actionBar = document.getElementById('actionBar');
+    const predictBtn = document.getElementById('predictBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const errorMessage = document.getElementById('errorMessage');
+    const resultSection = document.getElementById('resultSection');
+
+    const PREDICT_URL = "/predict";
+    const THRESHOLD = 0.8697;
+    let currentFile = null;
+    let lastBlobURL = null;
+    let currentResult = null;
+    let originalImageData = null;
+    // User-specific storage functions
+   function getCurrentUserId() {
+     const userSession = localStorage.getItem('userSession') || sessionStorage.getItem('userSession');
+     if (!userSession) return null;
+     const session = JSON.parse(userSession);
+     return session.email;
+   }
+
+   function getUserStorageKey(key) {
+     const userId = getCurrentUserId();
+     return userId ? `${userId}_${key}` : key;
+   }
+
+   // Check if user is logged in
+   function checkAuth() {
+     const userSession = localStorage.getItem('userSession') || sessionStorage.getItem('userSession');
+     if (!userSession) {
+       window.location.href = 'login.html';
+       return false;
+     }
+     
+     const session = JSON.parse(userSession);
+     const userName = session.name || session.email.split('@')[0];
+     document.getElementById('userName').textContent = userName;
+     
+     const initials = userName.charAt(0).toUpperCase();
+     document.getElementById('userAvatar').textContent = initials;
+     
+     return true;
+   }
+
+   // Logout function
+   function logout() {
+     if (!confirm('Are you sure you want to logout?')) return;
+     
+     localStorage.removeItem('userSession');
+     sessionStorage.removeItem('userSession');
+     window.location.href = 'home.html';
+   }
+
+   // Initialize auth check
+   checkAuth();
+
+    // Theme Toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      document.getElementById('themeIcon').textContent = newTheme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', newTheme);
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeIcon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+    // Load history
+    function loadHistory() {
+      const historyKey = getUserStorageKey('analysisHistory');
+      const history = JSON.parse(localStorage.getItem(historyKey) || '[]');
+      const historyList = document.getElementById('historyList');
+      
+      if (history.length === 0) {
+        historyList.innerHTML = '<p style="text-align: center; color: var(--text-secondary); font-size: 0.9rem;">No previous analyses</p>';
+        return;
+      }
+
+      historyList.innerHTML = history.slice(-5).reverse().map((item, index) => `
+        <div class="history-item" onclick="loadHistoryItem(${history.length - 1 - index})">
+          <div class="history-item-header">${item.patientName || 'Unknown Patient'}</div>
+          <div class="history-item-details">
+            ${item.date} • ${item.age || 'N/A'} yrs • ${item.gender || 'N/A'}
+          </div>
+          <span class="history-item-result ${item.isPneumonia ? 'result-pneumonia' : 'result-normal'}">
+            ${item.isPneumonia ? '⚠️ Pneumonia' : '✓ Normal'} (${item.probability}%)
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function loadHistoryItem(index) {
+  const historyKey = getUserStorageKey('analysisHistory');
+  const history = JSON.parse(localStorage.getItem(historyKey) || '[]');
+  const item = history[index];
+  
+  document.getElementById('patientName').value = item.patientName || '';
+  document.getElementById('patientAge').value = item.age || '';
+  document.getElementById('patientGender').value = item.gender || '';
+  document.getElementById('xrayDate').value = item.xrayDate || '';
+  
+  alert('Historical data loaded. You can view the saved results or upload a new X-ray.');
+}
+    function saveToHistory(data) {
+  const historyKey = getUserStorageKey('analysisHistory');
+  const history = JSON.parse(localStorage.getItem(historyKey) || '[]');
+  const symptoms = Array.from(document.querySelectorAll('.symptoms-checklist input:checked'))
+    .map(cb => cb.value);
+  
+  const prob = typeof data.meta_prob === 'number' ? data.meta_prob :
+               (data.result && data.result.meta_prob) || data.probability || 0;
+  
+  history.push({
+    patientName: document.getElementById('patientName').value,
+    age: document.getElementById('patientAge').value,
+    gender: document.getElementById('patientGender').value,
+    xrayDate: document.getElementById('xrayDate').value,
+    symptoms: symptoms,
+    probability: (prob * 100).toFixed(2),
+    isPneumonia: prob >= 0.5,
+    date: new Date().toLocaleDateString(),
+    time: new Date().toLocaleTimeString(),
+    timestamp: Date.now()
+  });
+  
+  if (history.length > 20) history.shift();
+  
+  localStorage.setItem(historyKey, JSON.stringify(history));
+  loadHistory();
+}
+    loadHistory();
+
+    function toggleMobileMenu() {
+      document.getElementById('navbarMenu').classList.toggle('active');
+    }
+
+    // File handling
+    fileInput.addEventListener('change', handleFileSelect);
+    
+    uploadZone.addEventListener('click', () => fileInput.click());
+    
+    uploadZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadZone.classList.add('dragging');
+    });
+    
+    uploadZone.addEventListener('dragleave', () => {
+      uploadZone.classList.remove('dragging');
+    });
+    
+    uploadZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadZone.classList.remove('dragging');
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        fileInput.files = files;
+        handleFileSelect();
+      }
+    });
+
+    function handleFileSelect() {
+      const file = fileInput.files[0];
+      if (!file) return;
+      
+      if (!file.type.startsWith('image/')) {
+        showError('Please select a valid image file.');
+        return;
+      }
+
+      currentFile = file;
+      
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        originalImageData = e.target.result;
+        
+        if (lastBlobURL) URL.revokeObjectURL(lastBlobURL);
+        
+        lastBlobURL = URL.createObjectURL(file);
+        previewImg.src = lastBlobURL;
+        previewContainer.classList.add('show');
+        uploadZone.classList.add('has-file');
+        actionBar.style.display = 'flex';
+        resultSection.classList.remove('show');
+        errorMessage.classList.remove('show');
+        
+        const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+        previewInfo.textContent = `${file.name} • ${sizeMB} MB`;
+        uploadZone.querySelector('h3').textContent = '✓ ' + file.name;
+        uploadZone.querySelector('p').textContent = 'Ready to analyze';
+        
+        document.body.className = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    predictBtn.addEventListener('click', analyzePneumonia);
+    resetBtn.addEventListener('click', resetUI);
+
+    async function analyzePneumonia() {
+      if (!currentFile) {
+        showError('Please select an image first.');
+        return;
+      }
+
+      const patientName = document.getElementById('patientName').value.trim();
+      const patientAge = document.getElementById('patientAge').value;
+      const patientGender = document.getElementById('patientGender').value;
+      const xrayDate = document.getElementById('xrayDate').value;
+
+      if (!patientName || !patientAge || !patientGender || !xrayDate) {
+        showError('Please fill in all required patient information fields.');
+        return;
+      }
+
+      predictBtn.disabled = true;
+      predictBtn.innerHTML = '<span class="spinner"></span><span>Analyzing...</span>';
+      errorMessage.classList.remove('show');
+      resultSection.classList.remove('show');
+
+      try {
+        const formData = new FormData();
+        formData.append('file', currentFile);
+        formData.append('image', currentFile);
+        
+        const selectedModel = document.getElementById('modelSelect').value;
+        formData.append('model', selectedModel);
+
+        const response = await fetch(PREDICT_URL, {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || 'Server error occurred');
+        }
+
+        displayResults(data);
+        saveToHistory(data);
+
+      } catch (error) {
+        showError(`Analysis failed: ${error.message}`);
+      } finally {
+        predictBtn.disabled = false;
+        predictBtn.innerHTML = '<span>🔍 Analyze X-ray</span>';
+      }
+    }
+
+    function displayResults(data) {
+      console.log('Received data:', data);
+      
+      const prob = typeof data.meta_prob === 'number' ? data.meta_prob :
+                   (data.result && data.result.meta_prob) || data.probability || 0;
+      
+      const diagnosis = data.label_name || (data.label === 1 ? 'PNEUMONIA' : 'NORMAL');
+      const isPneumonia = prob >= 0.5;
+      const isHighConfidence = prob >= THRESHOLD || prob <= (1 - THRESHOLD);
+
+      const probPercent = (prob * 100).toFixed(2);
+      const confidence = isHighConfidence ? 'High' : 'Moderate';
+      const confidencePercent = isHighConfidence ? 95 : 75;
+
+      currentResult = { prob, isPneumonia, confidence, probPercent, diagnosis };
+
+      // Background effects
+      if (prob >= THRESHOLD) {
+        document.body.className = 'pneumonia-alert';
+      } else if (prob <= 0.3) {
+        document.body.className = 'normal-clear';
+      } else {
+        document.body.className = '';
+      }
+
+      // Alert banner
+      const alertBanner = document.getElementById('alertBanner');
+      const alertIcon = document.getElementById('alertIcon');
+      const alertText = document.getElementById('alertText');
+
+      if (prob >= THRESHOLD) {
+        alertBanner.className = 'alert-banner alert-pneumonia';
+        alertIcon.textContent = '⚠️';
+        alertText.innerHTML = `<strong>PNEUMONIA DETECTED</strong><br><span style="font-size: 1.2rem; font-weight: 500;">Immediate medical attention recommended</span>`;
+      } else if (prob <= 0.3) {
+        alertBanner.className = 'alert-banner alert-normal';
+        alertIcon.textContent = '✅';
+        alertText.innerHTML = `<strong>NORMAL</strong><br><span style="font-size: 1.2rem; font-weight: 500;">No signs of pneumonia detected</span>`;
+      } else {
+        alertBanner.className = 'alert-banner alert-uncertain';
+        alertIcon.textContent = '⚠️';
+        alertText.innerHTML = `<strong>UNCERTAIN RESULT</strong><br><span style="font-size: 1.2rem; font-weight: 500;">Clinical evaluation recommended</span>`;
+      }
+
+      // Update stats
+      document.getElementById('probValue').textContent = `${probPercent}%`;
+      const probBar = document.getElementById('probBar');
+      probBar.style.width = `${probPercent}%`;
+      probBar.style.background = prob >= 0.5 ?
+        'linear-gradient(90deg, #ef4444, #dc2626)' :
+        'linear-gradient(90deg, #10b981, #059669)';
+
+      document.getElementById('confidenceValue').textContent = confidence;
+      const confidenceBar = document.getElementById('confidenceBar');
+      confidenceBar.style.width = `${confidencePercent}%`;
+      confidenceBar.style.background = isHighConfidence ?
+        'linear-gradient(90deg, #10b981, #059669)' :
+        'linear-gradient(90deg, #f59e0b, #d97706)';
+
+      document.getElementById('classValue').textContent = diagnosis;
+      document.getElementById('classValue').style.color = isPneumonia ? '#dc2626' : '#10b981';
+
+      // Threshold card (for bias-aware model)
+      if (data.bias_aware && data.threshold !== undefined) {
+        document.getElementById('thresholdCard').style.display = 'block';
+        document.getElementById('thresholdValue').textContent = data.threshold.toFixed(4);
+      } else {
+        document.getElementById('thresholdCard').style.display = 'none';
+      }
+
+      // Clinical context
+      const clinicalContextSection = document.getElementById('clinicalContextSection');
+      if (data.clinical_context) {
+        const ctx = data.clinical_context;
+        clinicalContextSection.innerHTML = `
+          <div class="clinical-context">
+            <h3>🏥 Clinical Context</h3>
+            <p><strong>Confidence Level:</strong> ${ctx.confidence_level}</p>
+            <p><strong>Recommendation:</strong> ${ctx.recommendation}</p>
+            ${ctx.warnings && ctx.warnings.length > 0 ? 
+              `<p><strong>Warnings:</strong></p>
+               <ul>${ctx.warnings.map(w => `<li>${w}</li>`).join('')}</ul>` 
+              : ''}
+          </div>
+        `;
+        clinicalContextSection.style.display = 'block';
+      } else {
+        clinicalContextSection.style.display = 'none';
+      }
+
+      // Bias metrics
+      const biasMetricsSection = document.getElementById('biasMetricsSection');
+      if (data.bias_metrics && Object.keys(data.bias_metrics).length > 0) {
+        const bm = data.bias_metrics;
+        biasMetricsSection.innerHTML = `
+          <div class="bias-metrics">
+            <h3>📊 Model Performance Metrics</h3>
+            <p><strong>False Negative Rate:</strong> ${(bm.false_negative_rate * 100).toFixed(1)}% (missed pneumonia cases)</p>
+            <p><strong>False Positive Rate:</strong> ${(bm.false_positive_rate * 100).toFixed(1)}% (incorrect pneumonia flags)</p>
+            <p><strong>Balanced Accuracy:</strong> ${(bm.balanced_accuracy * 100).toFixed(1)}%</p>
+            <p style="margin-top: 10px; font-style: italic;">
+              ⚠️ This AI is a decision support tool. Always consult with a qualified radiologist.
+            </p>
+          </div>
+        `;
+        biasMetricsSection.style.display = 'block';
+      } else {
+        biasMetricsSection.style.display = 'none';
+      }
+
+      // Recommendations
+      const recommendationBox = document.getElementById('recommendationBox');
+      const recIcon = document.getElementById('recIcon');
+      const recTitle = document.getElementById('recTitle');
+      const recList = document.getElementById('recList');
+
+      if (prob >= THRESHOLD) {
+        recommendationBox.className = 'recommendation-box rec-pneumonia';
+        recIcon.textContent = '🚨';
+        recTitle.textContent = 'Critical Recommendations';
+        recList.innerHTML = `
+          <li>Seek immediate medical attention from a qualified physician</li>
+          <li>Bring this X-ray and report to your healthcare provider</li>
+          <li>Do not delay treatment - early intervention is crucial</li>
+          <li>Follow all prescribed medications and treatment protocols</li>
+          <li>Monitor symptoms closely and report any worsening conditions</li>
+        `;
+      } else if (prob <= 0.3) {
+        recommendationBox.className = 'recommendation-box rec-normal';
+        recIcon.textContent = '✅';
+        recTitle.textContent = 'General Recommendations';
+        recList.innerHTML = `
+          <li>No immediate signs of pneumonia detected</li>
+          <li>Continue regular health checkups and monitoring</li>
+          <li>Maintain good respiratory hygiene practices</li>
+          <li>Consult a physician if symptoms develop</li>
+          <li>Keep this analysis for your medical records</li>
+        `;
+      } else {
+        recommendationBox.className = 'recommendation-box rec-uncertain';
+        recIcon.textContent = '⚠️';
+        recTitle.textContent = 'Important Next Steps';
+        recList.innerHTML = `
+          <li>Result is inconclusive - clinical evaluation required</li>
+          <li>Schedule an appointment with a pulmonologist</li>
+          <li>Additional tests may be necessary for accurate diagnosis</li>
+          <li>Do not self-diagnose based on this result alone</li>
+          <li>Monitor for symptoms like cough, fever, or breathing difficulty</li>
+        `;
+      }
+
+      // Raw data
+      document.getElementById('rawData').textContent = JSON.stringify(data, null, 2);
+      
+      // Show results
+      resultSection.classList.add('show');
+
+      // Handle Grad-CAM image
+      const gradcamB64 = data.gradcam_png_b64 || data.gradcam_png || 
+                        (data.raw && data.raw.gradcam_png_b64) || null;
+      
+      const gradEl = document.getElementById('fullscreenGradcam');
+      if (gradcamB64 && typeof gradcamB64 === 'string') {
+        gradEl.src = gradcamB64;
+        gradEl.dataset.available = "1";
+      } else {
+        gradEl.src = previewImg.src;
+        gradEl.dataset.available = "0";
+      }
+    }
+
+    function openFullscreen() {
+      document.getElementById('fullscreenOriginal').src = previewImg.src;
+      
+      const gradEl = document.getElementById('fullscreenGradcam');
+      const hasGrad = gradEl && gradEl.dataset && gradEl.dataset.available === "1";
+      
+      if (!hasGrad) {
+        document.getElementById('fullscreenGradcam').src = previewImg.src;
+      }
+
+      document.getElementById('fullscreenModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFullscreen() {
+      document.getElementById('fullscreenModal').classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Replace the generatePDF() function in index.html with this improved version
+function generatePDF() {
+  if (!currentResult) {
+    alert('No analysis results to generate report');
+    return;
+  }
+
+  // Gather all report data
+  const symptoms = Array.from(document.querySelectorAll('.symptoms-checklist input:checked'))
+    .map(cb => cb.value).join(', ') || 'None reported';
+  
+  const selectedModel = document.getElementById('modelSelect').options[document.getElementById('modelSelect').selectedIndex].text;
+  
+  // Get recommendations
+  const recommendations = Array.from(document.getElementById('recList').children)
+    .map(li => li.textContent);
+  
+  const recTitle = document.getElementById('recTitle').textContent;
+  
+  // Get bias metrics HTML if available
+  let biasMetricsHTML = '';
+  const biasMetricsSection = document.getElementById('biasMetricsSection');
+  if (biasMetricsSection && biasMetricsSection.style.display !== 'none') {
+    const biasMetricsDiv = biasMetricsSection.querySelector('.bias-metrics');
+    if (biasMetricsDiv) {
+      biasMetricsHTML = biasMetricsDiv.innerHTML;
+    }
+  }
+  
+  // Get Grad-CAM image
+  const gradcamEl = document.getElementById('fullscreenGradcam');
+  let gradcamSrc = originalImageData; // Fallback to original
+  if (gradcamEl && gradcamEl.dataset.available === "1" && gradcamEl.src) {
+    gradcamSrc = gradcamEl.src;
+  }
+  
+  // Prepare data object
+  const reportData = {
+    patientName: document.getElementById('patientName').value,
+    patientAge: document.getElementById('patientAge').value,
+    patientGender: document.getElementById('patientGender').value,
+    xrayDate: document.getElementById('xrayDate').value,
+    symptoms: symptoms,
+    modelName: selectedModel,
+    originalImage: originalImageData,
+    gradcamImage: gradcamSrc,
+    isPneumonia: currentResult.isPneumonia,
+    probability: currentResult.probPercent,
+    confidence: currentResult.confidence,
+    biasMetrics: biasMetricsHTML,
+    recommendations: recommendations,
+    recTitle: recTitle
+  };
+  
+  // Store in localStorage (backup method)
+  localStorage.setItem('pdfReportData', JSON.stringify(reportData));
+  
+  // Open new window with report
+  const reportWindow = window.open('generate-report.html', '_blank', 'width=1200,height=800');
+  
+  if (!reportWindow) {
+    alert('⚠️ Please allow popups for this site to generate PDF reports.');
+  }
+}
+
+    function showError(message) {
+      errorMessage.textContent = '❌ ' + message;
+      errorMessage.classList.add('show');
+      setTimeout(() => errorMessage.classList.remove('show'), 5000);
+    }
+
+    function resetUI() {
+      selectedFile = null;
+      currentFile = null;
+      originalImageData = null;
+      currentResult = null;
+      fileInput.value = '';
+      
+      if (lastBlobURL) {
+        URL.revokeObjectURL(lastBlobURL);
+        lastBlobURL = null;
+      }
+      
+      uploadZone.classList.remove('has-file');
+      uploadZone.querySelector('h3').textContent = 'Upload Chest X-ray Image';
+      uploadZone.querySelector('p').textContent = 'Drag & drop or click to browse • Support for PNG, JPG, JPEG • Max 5 MB';
+      
+      previewContainer.classList.remove('show');
+      actionBar.style.display = 'none';
+      resultSection.classList.remove('show');
+      errorMessage.classList.remove('show');
+      
+      document.body.className = '';
+    }
+
+    // Set today's date as default
+    document.getElementById('xrayDate').valueAsDate = new Date();
+
+    // Close fullscreen on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('fullscreenModal').classList.contains('show')) {
+        closeFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>

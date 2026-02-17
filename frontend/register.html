@@ -1,0 +1,915 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Register - PneumoScan AI</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --bg-card: white;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border-color: #e2e8f0;
+      --input-bg: #f8fafc;
+      --navbar-bg: rgba(255, 255, 255, 0.98);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --bg-card: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --input-bg: #0f172a;
+      --navbar-bg: rgba(30, 41, 59, 0.98);
+    }
+    
+    body { 
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      min-height: 100vh;
+      background: var(--bg-primary);
+      transition: all 0.3s ease;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .bg-circle:nth-child(1) {
+      width: 300px;
+      height: 300px;
+      top: -150px;
+      right: -150px;
+      animation-delay: 0s;
+    }
+
+    .bg-circle:nth-child(2) {
+      width: 200px;
+      height: 200px;
+      top: 50%;
+      left: -100px;
+      animation-delay: 5s;
+    }
+
+    .bg-circle:nth-child(3) {
+      width: 250px;
+      height: 250px;
+      bottom: -125px;
+      right: 30%;
+      animation-delay: 10s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-50px, 50px) scale(1.1); }
+    }
+
+    .navbar {
+      background: var(--navbar-bg);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      animation: slideDown 0.5s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+
+    .navbar-brand-icon {
+      font-size: 2rem;
+    }
+
+    .navbar-menu {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .navbar-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .navbar-link:hover {
+      color: #10b981;
+      background: var(--input-bg);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .theme-toggle {
+      background: var(--input-bg);
+      border: 2px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+      border-color: #10b981;
+    }
+
+    .register-container {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 50px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.8s ease;
+      margin-top: 80px;
+      margin-bottom: 20px;
+    }
+
+    .register-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #10b981, #059669, #10b981);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+      border-radius: 24px 24px 0 0;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    .register-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .register-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .register-header h1 {
+      font-size: 2rem;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .register-header p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .required {
+      color: #ef4444;
+      margin-left: 3px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 12px 15px 12px 45px;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    }
+
+    .form-input.error {
+      border-color: #ef4444;
+    }
+
+    .form-select {
+      cursor: pointer;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .password-toggle:hover {
+      color: #10b981;
+    }
+
+    .password-strength {
+      margin-top: 8px;
+      height: 4px;
+      background: var(--border-color);
+      border-radius: 2px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .password-strength.show {
+      display: block;
+    }
+
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .strength-weak { background: #ef4444; width: 33%; }
+    .strength-medium { background: #f59e0b; width: 66%; }
+    .strength-strong { background: #10b981; width: 100%; }
+
+    .strength-text {
+      font-size: 0.8rem;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .validation-text {
+      font-size: 0.8rem;
+      margin-top: 5px;
+      color: #ef4444;
+      display: none;
+    }
+
+    .validation-text.show {
+      display: block;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: #10b981;
+      margin-top: 2px;
+    }
+
+    .checkbox-group label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .checkbox-group label a {
+      color: #10b981;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .checkbox-group label a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-register {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+      margin-bottom: 20px;
+    }
+
+    .btn-register:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.5);
+    }
+
+    .btn-register:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .divider span {
+      padding: 0 15px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .social-register {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .btn-social {
+      padding: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--input-bg);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-primary);
+    }
+
+    .btn-social:hover {
+      border-color: #10b981;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .login-link {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .login-link a {
+      color: #10b981;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .login-link a:hover {
+      color: #059669;
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: none;
+      animation: slideDown 0.3s ease;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-error {
+      background: #fee2e2;
+      border: 2px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    .alert-success {
+      background: #dcfce7;
+      border: 2px solid #86efac;
+      color: #166534;
+    }
+
+    .input-hint {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 5px;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .register-container {
+        padding: 35px 25px;
+      }
+
+      .register-header h1 {
+        font-size: 1.6rem;
+      }
+
+      .social-register {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animation">
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="home.html" class="navbar-brand">
+        <span class="navbar-brand-icon">🫁</span>
+        <span>PneumoScan AI</span>
+      </a>
+      <div class="navbar-menu">
+        <a href="home.html" class="navbar-link">
+          <span>🏠</span> Home
+        </a>
+         <a href="admin.html" class="navbar-link">
+              <span>🛡️</span> Admin
+            </a>
+        
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="register-container">
+    <div class="register-header">
+      <div class="register-icon">📝</div>
+      <h1>Create Account</h1>
+      <p>Join PneumoScan AI to start analyzing chest X-rays</p>
+    </div>
+
+    <div class="alert alert-error" id="alertBox"></div>
+
+    <form id="registerForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Full Name<span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input type="text" class="form-input" id="fullName" placeholder="Tom Dhee" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email<span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon">📧</span>
+            <input type="email" class="form-input" id="email" placeholder="example@gmail.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number<span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon">📱</span>
+            <input type="tel" class="form-input" id="phone" placeholder="9999999999" required>
+          </div>
+          <div class="validation-text" id="phoneError">Phone number must be at least 10 digits</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Role<span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon">💼</span>
+            <select class="form-select" id="role" required>
+              <option value="">Select your role</option>
+              <option value="doctor">Doctor</option>
+              <option value="radiologist">Radiologist</option>
+              <option value="nurse">Nurse</option>
+              <option value="researcher">Researcher</option>
+              <option value="student">Medical Student</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label">Institution/Hospital</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🏥</span>
+            <input type="text" class="form-input" id="institution" placeholder="Medical Center Name">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password<span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="password" placeholder="Create password" required>
+            <button type="button" class="password-toggle" onclick="togglePassword('password')">
+              <span id="passwordIcon">👁️</span>
+            </button>
+          </div>
+          <div class="password-strength" id="passwordStrength">
+            <div class="strength-bar" id="strengthBar"></div>
+          </div>
+          <div class="input-hint" id="strengthText"></div>
+          <div class="input-hint" style="margin-top: 3px;">Min 8 chars, 1 capital, 1 special character</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirm Password<span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm password" required>
+            <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+              <span id="confirmPasswordIcon">👁️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="agreeTerms" required>
+        <label for="agreeTerms">
+          I agree to the <a href="#" onclick="showTerms(); return false;">Terms of Service</a> and 
+          <a href="#" onclick="showPrivacy(); return false;">Privacy Policy</a>
+        </label>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="newsletter">
+        <label for="newsletter">
+          Send me updates about new features and medical research insights
+        </label>
+      </div>
+
+      <button type="submit" class="btn-register" id="registerBtn">
+        Create Account
+      </button>
+    </form>
+
+    <div class="divider">
+      <span>OR SIGN UP WITH</span>
+    </div>
+
+    <div class="social-register">
+      <button class="btn-social" onclick="socialRegister('google')">
+        <span>🔍</span> Google
+      </button>
+      <button class="btn-social" onclick="socialRegister('microsoft')">
+        <span>🪟</span> Microsoft
+      </button>
+    </div>
+
+    <div class="login-link">
+      Already have an account? <a href="login.html">Sign In</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      document.getElementById('themeIcon').textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    }
+
+    const savedTheme = 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    function togglePassword(fieldId) {
+      const passwordInput = document.getElementById(fieldId);
+      const iconId = fieldId === 'password' ? 'passwordIcon' : 'confirmPasswordIcon';
+      const passwordIcon = document.getElementById(iconId);
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        passwordIcon.textContent = '🙈';
+      } else {
+        passwordInput.type = 'password';
+        passwordIcon.textContent = '👁️';
+      }
+    }
+
+    document.getElementById('phone').addEventListener('input', (e) => {
+      const phone = e.target.value;
+      const phoneDigits = phone.replace(/\D/g, '');
+      const phoneError = document.getElementById('phoneError');
+      const phoneInput = document.getElementById('phone');
+
+      if (phoneDigits.length > 0 && phoneDigits.length < 10) {
+        phoneError.classList.add('show');
+        phoneInput.classList.add('error');
+      } else {
+        phoneError.classList.remove('show');
+        phoneInput.classList.remove('error');
+      }
+    });
+
+    document.getElementById('password').addEventListener('input', (e) => {
+      const password = e.target.value;
+      const strengthBar = document.getElementById('strengthBar');
+      const strengthText = document.getElementById('strengthText');
+      const strengthContainer = document.getElementById('passwordStrength');
+
+      if (password.length === 0) {
+        strengthContainer.classList.remove('show');
+        return;
+      }
+
+      strengthContainer.classList.add('show');
+
+      let strength = 0;
+      if (password.length >= 8) strength++;
+      if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+      if (/[0-9]/.test(password)) strength++;
+      if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+      strengthBar.className = 'strength-bar';
+      
+      if (strength <= 1) {
+        strengthBar.classList.add('strength-weak');
+        strengthText.textContent = '⚠️ Weak password';
+        strengthText.style.color = '#ef4444';
+      } else if (strength <= 3) {
+        strengthBar.classList.add('strength-medium');
+        strengthText.textContent = '⚡ Medium strength';
+        strengthText.style.color = '#f59e0b';
+      } else {
+        strengthBar.classList.add('strength-strong');
+        strengthText.textContent = '✅ Strong password';
+        strengthText.style.color = '#10b981';
+      }
+    });
+
+    function showAlert(message, type = 'error') {
+      const alertBox = document.getElementById('alertBox');
+      alertBox.textContent = message;
+      alertBox.className = `alert alert-${type} show`;
+      
+      setTimeout(() => {
+        alertBox.classList.remove('show');
+      }, 5000);
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const role = document.getElementById('role').value;
+      const institution = document.getElementById('institution').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const agreeTerms = document.getElementById('agreeTerms').checked;
+      const newsletter = document.getElementById('newsletter').checked;
+      const registerBtn = document.getElementById('registerBtn');
+
+      if (!fullName || !email || !phone || !role || !password || !confirmPassword) {
+        showAlert('Please fill in all required fields');
+        return;
+      }
+
+      if (!agreeTerms) {
+        showAlert('Please agree to the Terms of Service and Privacy Policy');
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showAlert('Please enter a valid email address');
+        return;
+      }
+
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (phoneDigits.length < 10) {
+        showAlert('Phone number must be at least 10 digits');
+        return;
+      }
+
+      if (password.length < 8) {
+        showAlert('Password must be at least 8 characters long');
+        return;
+      }
+
+      if (!/[A-Z]/.test(password)) {
+        showAlert('Password must contain at least one capital letter');
+        return;
+      }
+
+      if (!/[^a-zA-Z0-9]/.test(password)) {
+        showAlert('Password must contain at least one special character (!@#$%^&*...)');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showAlert('Passwords do not match');
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+      if (users.some(u => u.email === email)) {
+        showAlert('Email already registered. Please use a different email or sign in.');
+        return;
+      }
+
+      if (users.some(u => u.phone && u.phone.replace(/\D/g, '') === phoneDigits)) {
+        showAlert('Phone number already registered. Please use a different phone number.');
+        return;
+      }
+
+      registerBtn.disabled = true;
+      registerBtn.innerHTML = '<span class="spinner"></span> Creating Account...';
+
+      setTimeout(() => {
+        const newUser = {
+          fullName,
+          email,
+          phone,
+          role,
+          institution,
+          password,
+          newsletter,
+          registeredAt: new Date().toISOString(),
+          userId: 'user_' + Date.now()
+        };
+
+        users.push(newUser);
+        localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+        showAlert('Account created successfully! Redirecting to login...', 'success');
+        
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 2000);
+      }, 1500);
+    });
+
+    function showTerms() {
+      alert('Terms of Service:\n\n1. This is a medical AI assistance tool\n2. Results should be verified by qualified medical professionals\n3. Do not use as sole diagnostic tool\n4. Maintain patient data confidentiality\n5. Follow HIPAA regulations');
+    }
+
+    function showPrivacy() {
+      alert('Privacy Policy:\n\n1. We collect minimal personal information\n2. Patient data is processed securely\n3. We do not share data with third parties\n4. Data is encrypted in transit and at rest\n5. You can request data deletion at any time');
+    }
+
+    function socialRegister(provider) {
+      showAlert(`${provider.charAt(0).toUpperCase() + provider.slice(1)} registration will be implemented soon!`, 'success');
+    }
+
+    const userSession = localStorage.getItem('userSession') || sessionStorage.getItem('userSession');
+    if (userSession) {
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>

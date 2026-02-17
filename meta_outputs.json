@@ -1,0 +1,1942 @@
+[
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0001-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5734823970809589
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0003-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.574975566314336
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0005-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5632936215297876
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0006-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5744733847102478
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0007-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5641427930079574
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0009-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5578009425140241
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0010-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5688311853745328
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0011-0001-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5645047667498662
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0011-0001-0002.jpeg",
+    "label": 0,
+    "meta_prob": 0.5750214846626257
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0011-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5722310097976617
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0013-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5624778961795898
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0015-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.57891569568632
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0016-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5731874716005703
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0017-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5680140630360253
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0019-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5771847335148437
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0021-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5691510001120591
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0022-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5776770977694167
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0023-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5733323192850844
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0025-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5628231462579072
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0027-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5529223335361971
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0028-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5568755229111666
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0029-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5643269318964486
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0030-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.576948916914496
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0031-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.568914169736158
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0033-0001-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5690629139294865
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0033-0001-0002.jpeg",
+    "label": 0,
+    "meta_prob": 0.5682496306114885
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0033-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5746207708205813
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0035-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5478392733413336
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0036-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5685077869834931
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0037-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5747212984128268
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0039-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5657580270395229
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0041-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.565027532630313
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0043-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5686809942631628
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0045-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5547360778846427
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0046-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5745154433240937
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0049-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5571999090720458
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0050-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5544566111572177
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0059-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5556968472555073
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0061-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5554472009137111
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0063-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5551020695829617
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0065-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5786287421503795
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0067-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5554929862260648
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0069-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5651885349127744
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0070-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5541682109859946
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0071-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5712499754145125
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0073-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5795751154605577
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0075-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5782962320073287
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0077-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5757229845635878
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0079-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5754391284367162
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0081-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5760974830675142
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0083-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5555616191432169
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0084-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5567443070407458
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0085-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5759025978485328
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0086-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5702614727648728
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0087-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5719399392935149
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0089-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5554542595200532
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0091-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5672389613375224
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0093-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5518615737602423
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0095-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5672632490519699
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0097-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.569021947321376
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0099-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5557385243840465
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0101-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5662118872312993
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0102-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5731356408450865
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0103-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5551388802038658
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0105-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5552236802891817
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0107-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5552021270223418
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0109-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5711874598800879
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0110-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5705301654427235
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\IM-0111-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5741308363312976
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0007-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5719932030473941
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0012-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.567589664483227
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0013-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5554049411525689
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0019-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5696462828685113
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0023-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5670962465606878
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0027-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5688532159326996
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0028-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5706821515453276
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0029-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5516946024221517
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0030-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5697280486832537
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0033-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.554063984354312
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0035-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5558964829255904
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0041-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5590917636737819
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0045-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5609839359368843
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0051-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5546787416090757
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0052-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5743704191216137
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0058-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5591238105730632
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0059-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5700948421078618
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0060-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5502746362507618
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0066-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5716274418478963
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0072-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.570648375461393
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0073-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5741576450484287
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0079-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5562311517001722
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0081-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5700818897450745
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0086-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5656058026544931
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0092-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5717967060061637
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0095-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5711512948655382
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0096-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5711512948655382
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0098-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5584954704664019
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0102-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5701040249942436
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0105-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5696643954415133
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0107-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5708940072846614
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0110-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5551482660361293
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0111-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5748690335068082
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0112-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5692108317954379
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0117-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5747156540401507
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0120-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.570296974741584
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0123-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5666474878771677
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0129-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5553080846679391
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0130-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5550921582617957
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0131-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5579596676508412
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0132-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5768968235138616
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0135-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5623518216026716
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0139-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5480750052449713
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0141-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.551512824882557
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0145-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5776864211478628
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0146-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5700853383711644
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0150-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5719757443019478
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0171-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5761118444989073
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0173-0001-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5769655355531339
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0173-0001-0002.jpeg",
+    "label": 0,
+    "meta_prob": 0.5769655355531339
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0195-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5782227156715146
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0196-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5748742831952519
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0198-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5794615276321288
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0199-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.575756498367439
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0201-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5794685448848166
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0206-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5796369720888993
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0207-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5556692909833933
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0210-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.579526549905667
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0213-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5669876595051813
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0217-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5755113119748196
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0219-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5796682667971039
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0221-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5796538297364835
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0222-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5793349267796614
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0229-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5774298854702183
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0232-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5794244643857942
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0233-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5794227840729381
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0237-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5772406904444518
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0238-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5795736802158634
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0241-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5775891473610089
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0246-0001-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.576284685307181
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0246-0001-0002.jpeg",
+    "label": 0,
+    "meta_prob": 0.576284685307181
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0246-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5796639043702759
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0249-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5797590890124676
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0251-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5775112350311377
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0252-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5796145329049344
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0256-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5796051470775901
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0259-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5796252513582275
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0267-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5788615081291238
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0271-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5755959797708136
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0272-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.568794656354621
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0273-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5619007243543415
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0274-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5554598463651349
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0275-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5692511979828045
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0276-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5691411244517979
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0277-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.578112562935934
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0278-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5692649645737341
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0279-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5554485052858245
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0280-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5595087841944949
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0281-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5661627383156128
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0282-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.573807422961603
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0283-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5715801879695357
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0285-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5769511019359734
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0286-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5662266758570461
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0287-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5459974186312616
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0288-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5720306034142247
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0289-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.56090237631311
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0290-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5597753006073116
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0292-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5726691262172101
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0294-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5728382806326104
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0297-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5736732894687683
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0300-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5694018222737154
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0301-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5671473674117519
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0302-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5775936467913808
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0303-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5769134312879358
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0304-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.564086049536548
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0305-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5717590601327868
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0307-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5553822814640582
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0309-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.555196400999017
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0310-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5554627205836923
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0311-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.560760980468619
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0312-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5556389469477301
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0313-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5734007247389074
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0315-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5791309228690005
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0316-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5794047163214746
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0317-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5628261713707564
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0319-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5562749649470679
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0321-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5551183536095123
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0322-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5638533165187625
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0323-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5551424936962213
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0325-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5685448952313725
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0374-0001-0002.jpeg",
+    "label": 0,
+    "meta_prob": 0.5760063226548713
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0376-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5794076099101028
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0378-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5740754744656201
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0380-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5579907921173268
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\NORMAL\\NORMAL2-IM-0381-0001.jpeg",
+    "label": 0,
+    "meta_prob": 0.5643379597826116
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person100_bacteria_481.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796833130876178
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person100_bacteria_482.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796805339202007
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person101_bacteria_483.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797029721358117
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person101_bacteria_485.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796928408096969
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person101_bacteria_486.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796852323047909
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person102_bacteria_487.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796267662876528
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person103_bacteria_488.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796903862737038
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person103_bacteria_489.jpeg",
+    "label": 1,
+    "meta_prob": 0.579652719187714
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person103_bacteria_490.jpeg",
+    "label": 1,
+    "meta_prob": 0.5788151480548817
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person104_bacteria_491.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796733126173123
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person104_bacteria_492.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796833643427073
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person109_bacteria_517.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796278426839646
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person109_bacteria_519.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796339251631784
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person109_bacteria_522.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796535620658283
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person10_virus_35.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795217485129167
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person111_bacteria_534.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797020951152952
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person111_bacteria_535.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796886834726369
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person111_bacteria_536.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797044755983832
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person113_bacteria_543.jpeg",
+    "label": 1,
+    "meta_prob": 0.5793156503628624
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person114_bacteria_544.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796418870235809
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person114_bacteria_545.jpeg",
+    "label": 1,
+    "meta_prob": 0.579711804957241
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person114_bacteria_546.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796970209152866
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person117_bacteria_553.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795078112888302
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person117_bacteria_556.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796567570252735
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person117_bacteria_557.jpeg",
+    "label": 1,
+    "meta_prob": 0.5793789301047033
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person118_bacteria_559.jpeg",
+    "label": 1,
+    "meta_prob": 0.5771550943631073
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person118_bacteria_560.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796243913788262
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person119_bacteria_565.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796703397997464
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person119_bacteria_566.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796769517481886
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person119_bacteria_567.jpeg",
+    "label": 1,
+    "meta_prob": 0.5642258217770777
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person11_virus_38.jpeg",
+    "label": 1,
+    "meta_prob": 0.579390909043912
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person139_bacteria_663.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797304727381123
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person139_bacteria_664.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796979207185371
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person139_bacteria_665.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797210192839275
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person139_bacteria_666.jpeg",
+    "label": 1,
+    "meta_prob": 0.5778584802816629
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person140_bacteria_667.jpeg",
+    "label": 1,
+    "meta_prob": 0.5771489679564594
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person140_bacteria_668.jpeg",
+    "label": 1,
+    "meta_prob": 0.5794871472839961
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person141_bacteria_670.jpeg",
+    "label": 1,
+    "meta_prob": 0.57967589247155
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person141_bacteria_676.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795860733955379
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person141_bacteria_677.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796621331986515
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person14_virus_44.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796513694427393
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person15_virus_46.jpeg",
+    "label": 1,
+    "meta_prob": 0.5752802002527696
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1608_virus_2786.jpeg",
+    "label": 1,
+    "meta_prob": 0.5769726952630941
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1610_virus_2793.jpeg",
+    "label": 1,
+    "meta_prob": 0.5794567032522773
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1612_virus_2797.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796351951908987
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1612_virus_2798.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796456287419458
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1613_virus_2799.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795912333938896
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1614_virus_2800.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795260714757478
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1615_virus_2801.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795170894958402
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1616_virus_2802.jpeg",
+    "label": 1,
+    "meta_prob": 0.5788257524176819
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1680_virus_2897.jpeg",
+    "label": 1,
+    "meta_prob": 0.579541757064536
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1682_virus_2899.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796865079849024
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1685_virus_2903.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796661311458384
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person16_virus_47.jpeg",
+    "label": 1,
+    "meta_prob": 0.5717948346058166
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person175_bacteria_835.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796632038749912
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person17_virus_48.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796497406349812
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person18_virus_49.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795939956375151
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person19_virus_50.jpeg",
+    "label": 1,
+    "meta_prob": 0.5718886310111698
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1_virus_11.jpeg",
+    "label": 1,
+    "meta_prob": 0.579691371505562
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1_virus_12.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797096750617087
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1_virus_13.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795372404971565
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1_virus_6.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796298303132589
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1_virus_7.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796664842403868
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1_virus_8.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796266409927948
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person1_virus_9.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796954491058065
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person20_virus_51.jpeg",
+    "label": 1,
+    "meta_prob": 0.5773938174811415
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person21_virus_52.jpeg",
+    "label": 1,
+    "meta_prob": 0.5794671323235455
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person21_virus_53.jpeg",
+    "label": 1,
+    "meta_prob": 0.5743160881740493
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person22_virus_54.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796054774050153
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person22_virus_55.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795203929568423
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person23_virus_56.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796321482616387
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person24_virus_58.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795974299252155
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person25_virus_59.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795874687610464
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person26_virus_60.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796491027797223
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person28_virus_62.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796248754732506
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person28_virus_63.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796262252416017
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person29_virus_64.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796003573219146
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person30_virus_69.jpeg",
+    "label": 1,
+    "meta_prob": 0.579707385705447
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person31_virus_70.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796076131409568
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person32_virus_71.jpeg",
+    "label": 1,
+    "meta_prob": 0.5777936046586326
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person33_virus_72.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796615921651096
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person34_virus_76.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796569677442893
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person35_virus_80.jpeg",
+    "label": 1,
+    "meta_prob": 0.5790845139147889
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person36_virus_81.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796633633373606
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person37_virus_82.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796805623953024
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person38_virus_83.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796178133747016
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person38_virus_84.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796658065265848
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person39_virus_85.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795311462426369
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person3_virus_15.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796480890449242
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person3_virus_16.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795278712827634
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person3_virus_17.jpeg",
+    "label": 1,
+    "meta_prob": 0.5766999816367999
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person40_virus_87.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795700237530628
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person41_virus_88.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795439897133535
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person42_virus_89.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796244995881814
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person43_virus_92.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796672587700782
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person44_virus_93.jpeg",
+    "label": 1,
+    "meta_prob": 0.5753171782869994
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person44_virus_94.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795436878503107
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person45_virus_95.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796123687022794
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person46_virus_96.jpeg",
+    "label": 1,
+    "meta_prob": 0.579642969104414
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person47_virus_99.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796413687635423
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person48_virus_100.jpeg",
+    "label": 1,
+    "meta_prob": 0.5792257133408638
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person49_virus_101.jpeg",
+    "label": 1,
+    "meta_prob": 0.5772006138479012
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person50_virus_102.jpeg",
+    "label": 1,
+    "meta_prob": 0.5792968863844196
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person51_virus_105.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796094641096952
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person52_virus_106.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796192030160241
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person53_virus_107.jpeg",
+    "label": 1,
+    "meta_prob": 0.579653055199991
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person53_virus_108.jpeg",
+    "label": 1,
+    "meta_prob": 0.579601564729039
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person54_virus_109.jpeg",
+    "label": 1,
+    "meta_prob": 0.577201760374393
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person55_virus_110.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796356565011549
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person56_virus_112.jpeg",
+    "label": 1,
+    "meta_prob": 0.5771470798319359
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person57_virus_113.jpeg",
+    "label": 1,
+    "meta_prob": 0.5794661070766467
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person59_virus_116.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796447289079237
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person60_virus_117.jpeg",
+    "label": 1,
+    "meta_prob": 0.5770814618266771
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person61_virus_118.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796581124605976
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person62_virus_119.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796109676641917
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person63_virus_121.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795869163103644
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person64_virus_122.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796307244608387
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person65_virus_123.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796503784899742
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person66_virus_125.jpeg",
+    "label": 1,
+    "meta_prob": 0.5794737280622024
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person67_virus_126.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796513979183839
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person69_virus_129.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796723159837148
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person70_virus_130.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796583630451478
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person71_virus_131.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796782616053826
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person71_virus_132.jpeg",
+    "label": 1,
+    "meta_prob": 0.579647052528874
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person72_virus_133.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796143506564078
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person74_virus_135.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796382933706902
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person75_virus_136.jpeg",
+    "label": 1,
+    "meta_prob": 0.579682441750836
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person76_virus_138.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796430602269755
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person77_virus_139.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796855626149219
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person78_bacteria_378.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796881424484895
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person78_bacteria_380.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796283096916527
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person78_bacteria_381.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796714047752859
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person78_bacteria_382.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796766157411622
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person78_bacteria_384.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796651857632591
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person78_bacteria_385.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796341131045666
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person78_bacteria_386.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796552990766932
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person78_bacteria_387.jpeg",
+    "label": 1,
+    "meta_prob": 0.5794257915468509
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person78_virus_140.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796575087794672
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person79_virus_148.jpeg",
+    "label": 1,
+    "meta_prob": 0.5772267841061003
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person80_bacteria_389.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796810635570039
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person80_bacteria_390.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796763879397466
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person80_bacteria_391.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796400190085518
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person80_bacteria_392.jpeg",
+    "label": 1,
+    "meta_prob": 0.579715922367194
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person80_bacteria_393.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796109619689124
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person81_bacteria_395.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796495071344263
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person81_bacteria_396.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796382990658677
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person81_bacteria_397.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796765474007411
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person81_bacteria_398.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796853462048441
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person82_bacteria_402.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796522009313456
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person82_bacteria_403.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796710289016508
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person82_bacteria_404.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797212186043482
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person82_bacteria_405.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796941962130342
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person83_bacteria_407.jpeg",
+    "label": 1,
+    "meta_prob": 0.5771438226692276
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person83_bacteria_409.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796894750760444
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person83_bacteria_410.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796955003604889
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person83_bacteria_411.jpeg",
+    "label": 1,
+    "meta_prob": 0.5794593062548618
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person83_bacteria_412.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797119188553141
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person83_bacteria_414.jpeg",
+    "label": 1,
+    "meta_prob": 0.5774817046682803
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person85_bacteria_417.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796570759513402
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person85_bacteria_419.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796772251097826
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person85_bacteria_421.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797030689497339
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person85_bacteria_422.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797011668397849
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person85_bacteria_423.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796880114636672
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person85_bacteria_424.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796937918701476
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person86_bacteria_428.jpeg",
+    "label": 1,
+    "meta_prob": 0.5794248118400874
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person86_bacteria_429.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796671619538882
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person87_bacteria_433.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797055633298519
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person87_bacteria_434.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796810863370773
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person88_bacteria_437.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796653907860367
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person88_bacteria_438.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796699867060883
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person88_bacteria_439.jpeg",
+    "label": 1,
+    "meta_prob": 0.5739084174868374
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person89_bacteria_440.jpeg",
+    "label": 1,
+    "meta_prob": 0.5794773562759461
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person8_virus_27.jpeg",
+    "label": 1,
+    "meta_prob": 0.5772446775139587
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person8_virus_28.jpeg",
+    "label": 1,
+    "meta_prob": 0.5769585469604398
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person90_bacteria_442.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796479523615291
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person90_bacteria_443.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796936779707236
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person91_bacteria_445.jpeg",
+    "label": 1,
+    "meta_prob": 0.5802106823486013
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person91_bacteria_446.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797115486865452
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person91_bacteria_447.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796834383778332
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person91_bacteria_448.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795611901129784
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person91_bacteria_449.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796931483382907
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person92_bacteria_450.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796593027368453
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person92_bacteria_451.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797152731497638
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person93_bacteria_453.jpeg",
+    "label": 1,
+    "meta_prob": 0.5795051001508229
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person93_bacteria_454.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797180693386612
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person94_bacteria_456.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796759494219257
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person94_bacteria_457.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796844919542381
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person94_bacteria_458.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796772194147499
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person95_bacteria_463.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796280135404523
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person96_bacteria_464.jpeg",
+    "label": 1,
+    "meta_prob": 0.5797047660398459
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person96_bacteria_465.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796602652083491
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person96_bacteria_466.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796922257523239
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person97_bacteria_468.jpeg",
+    "label": 1,
+    "meta_prob": 0.5796281445304133
+  },
+  {
+    "path": "D:\\Pneumonia\\archive\\chest_xray\\test\\PNEUMONIA\\person99_bacteria_473.jpeg",
+    "label": 1,
+    "meta_prob": 0.5784449242450596
+  }
+]
